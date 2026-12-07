@@ -10,6 +10,7 @@ Après une modification, changer `VERSION` dans `sw.js` pour que les appareils d
 
 ## Contenu
 
+- **Lune** : position calculée avec les principaux termes de la théorie lunaire de Meeus, précise à la minute d'arc ; les 20 éclipses du catalogue NASA 2027-2030 retombent à 2 minutes près.
 - **Système solaire** : Soleil, 8 planètes, Pluton, 28 lunes, ceinture principale, troyens, ceinture de Kuiper et nuage d'Oort (hypothétique). Positions calculées à la date affichée (éléments képlériens JPL).
 - **Engins** : ISS, Hubble, James Webb, Voyager 1 et 2, New Horizons, en maquettes simplifiées.
 - **Étoiles** : 41 000 étoiles réelles jusqu'à la magnitude 8, 19 étoiles où se rendre, TRAPPIST-1 et ses 7 planètes.
@@ -17,6 +18,7 @@ Après une modification, changer `VERSION` dans `sw.js` pour que les appareils d
 - **Extrêmes** : trous noirs avec déviation de la lumière calculée rayon par rayon, pulsars, magnétar, quasar.
 - **Galaxies** : modèle 3D de la Voie lactée, Andromède, Triangle, Tourbillon, Sombrero, M87.
 - Recherche par nom, fiches détaillées, contrôle du temps, quatre visites guidées.
+- **Agenda** : éclipses de Soleil et de Lune jusqu'en 2030 (catalogue NASA), étoiles filantes des 12 prochains mois avec la phase de la Lune, oppositions des planètes. Pour chaque éclipse, le pourcentage, les heures et la visibilité depuis une ville au choix (ou la position de l'appareil) sont calculés, et « Voir dans COSMOS » montre l'éclipse dans la simulation.
 
 ## Fichiers
 
