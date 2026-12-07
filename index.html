@@ -86,6 +86,32 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-of
 .it.col span{text-align:left}
 .it:hover{color:var(--sun)}
 #panel .note{margin:10px 4px;font-size:12px;color:var(--dim)}
+#panel.wide{width:min(440px,calc(100% - 32px));max-height:min(72vh,700px);padding-top:12px}
+.agbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 2px 10px;border-bottom:1px solid var(--line)}
+.agrow{display:flex;align-items:center;gap:8px;flex-basis:100%;margin-bottom:4px}
+.agbar label{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+#lieu{font:500 13px var(--body);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:9px;height:34px;padding:0 6px;min-width:0;flex:1;max-width:220px}
+#lieu option{background:#0b1020;color:#e8eef8}
+.fl{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 9px;cursor:pointer}
+.fl[aria-pressed="true"]{color:var(--sun);border-color:var(--sun)}
+.agmsg{margin:8px 4px 0;font-size:12px;color:var(--sun)}
+details.ev{border-bottom:1px solid var(--line)}
+details.ev summary{list-style:none;cursor:pointer;padding:12px 4px;display:grid;gap:5px}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary:hover .evt{color:var(--sun)}
+.evd{display:flex;justify-content:space-between;gap:10px;font:500 11px/1.3 var(--mono);letter-spacing:.03em;color:var(--sun);font-variant-numeric:tabular-nums}
+.evd span{color:var(--dim);white-space:nowrap}
+.evt{display:flex;align-items:center;gap:8px;font:600 14px/1.3 var(--body)}
+.evt i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.evt em{font-style:normal;margin-left:auto;font:400 16px/1 var(--mono);color:var(--dim);transition:transform .2s}
+details.ev[open] .evt em{transform:rotate(45deg)}
+.evs{font-size:12px;line-height:1.4;color:var(--dim)}
+.evs.ok{color:#9fe0b0}
+.evb{padding:0 4px 14px;font-size:13px;line-height:1.55}
+.evb p{margin:0 0 9px}
+.evb .k{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:1px}
+.evb .warn{color:#ffcf8a;font-size:12px}
+.go{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#04060b;background:var(--sun);border:0;border-radius:999px;padding:11px 15px;cursor:pointer}
 #hint{align-self:center;font:500 11px/1.4 var(--mono);letter-spacing:.03em;color:var(--fg);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 14px;text-align:center;pointer-events:none}
 #cap{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);max-width:640px}
 #capBar{position:absolute;left:0;right:0;top:0;height:2px}
@@ -117,6 +143,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-of
     <button class="tb" id="bLab" aria-pressed="true">Noms</button>
     <button class="tb" id="bFind" aria-pressed="false">Chercher</button>
     <button class="tb" id="bTour" aria-pressed="false">Visites</button>
+    <button class="tb" id="bAgenda" aria-pressed="false">Agenda</button>
   </div>
 </div>
 
@@ -179,7 +206,7 @@ const B=[
  el:[0.72333566,0.00677672,3.39467605,181.9790995,131.60246718,76.67984255,3.9e-6,-4.107e-5,-0.0007889,58517.81538729,0.00268329,-0.27769418],
  s:{k:3,c:['#efe2b8','#cdb277','#a98a55'],P:[2.2,1.4,0,0]},atm:['#f2deb0',.9,.014],
  d:"Rotation rétrograde et très lente : son jour sidéral (243 j) dépasse son année. Une atmosphère de CO₂ de 92 bars masque entièrement le sol."},
-{id:'terre',n:'Terre',t:'Planète tellurique',p:'soleil',R:6371.0,m:5.9724e24,pole:[0,90],W:[190.147,360.9856235],tilt:23.44,temp:'15 °C en moyenne',col:'#6fa8ff',
+{id:'terre',n:'Terre',t:'Planète tellurique',p:'soleil',R:6371.0,m:5.9724e24,pole:[0,90],W:[190.46061837,360.98561229],tilt:23.44,temp:'15 °C en moyenne',col:'#6fa8ff',
  el:[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0,5.62e-6,-4.392e-5,-0.01294668,35999.37244981,0.32327364,0],
  s:{k:2,c:['#3a6ea8','#ffffff','#000000'],P:[0,0,0,0]},atm:['#5d9bff',1.25,.013],
  d:"Affichée à l'heure réelle : le terminateur, les lumières des villes et la position de la Lune correspondent à la date indiquée."},
@@ -210,7 +237,7 @@ const B=[
  d:"Orbite inclinée de 17° et très excentrique. Pluton et Charon se font face en permanence, comme deux danseurs."},
 /* Lunes : a (km), période sidérale (j), e, inclinaison (° par rapport à l'équateur de la planète). */
 {id:'lune',n:'Lune',t:'Satellite de la Terre',p:'terre',R:1737.4,m:7.342e22,temp:'−173 à 127 °C',col:'#c9c6c0',mo:[384400,27.321661,.0549,5.145],
- s:{k:0,c:['#a39f98','#77736d','#3f3d3b'],P:[2.6,.85,0,1.3],bump:1.2},d:"Position calculée à partir de ses éléments moyens : la phase affichée est celle du jour, à quelques degrés près."},
+ s:{k:0,c:['#a39f98','#77736d','#3f3d3b'],P:[2.6,.85,0,1.3],bump:1.2},d:"Position calculée avec les principaux termes de la théorie lunaire de Meeus : précise à la minute d'arc près, assez pour reproduire les éclipses."},
 {id:'phobos',n:'Phobos',t:'Satellite de Mars',p:'mars',R:11.3,m:1.066e16,col:'#8d8378',mo:[9376,.31891,.0151,1.08],s:{k:0,c:['#7d746a','#5a534b','#3b3632'],P:[3,.4,0,1.5],bump:1.4},d:"Orbite Mars en 7 h 39, plus vite que la planète ne tourne."},
 {id:'deimos',n:'Deimos',t:'Satellite de Mars',p:'mars',R:6.2,m:1.48e15,col:'#9a8f82',mo:[23463,1.26244,.0002,1.79],s:{k:0,c:['#9a8f82','#6f665d','#4a443e'],P:[3,.3,0,.8],bump:1}},
 {id:'io',n:'Io',t:'Satellite de Jupiter',p:'jupiter',R:1821.6,m:8.9319e22,col:'#e6d262',mo:[421700,1.769138,.0041,.04],s:{k:0,c:['#dccb5e','#c58a32','#5a3a1e'],P:[3.5,.55,0,.15],bump:.4},d:"Le corps le plus volcanique connu : plus de 400 volcans actifs, entretenus par les marées de Jupiter."},
@@ -346,10 +373,30 @@ function orb(a,e,i,Om,w,M,out){const E=kepler(M,e),xp=a*(Math.cos(E)-e),yp=a*Mat
   out[0]=x;out[1]=z;out[2]=-y;return out}
 function planetEl(b,d){const T=d/36525,e=b.el;return[e[0]+e[6]*T,e[1]+e[7]*T,(e[2]+e[8]*T)*D2R,(e[3]+e[9]*T)*D2R,(e[4]+e[10]*T)*D2R,(e[5]+e[11]*T)*D2R]}
 function planetPos(b,d,out,Mover){const q=planetEl(b,d);const M=Mover===undefined?q[3]-q[4]:Mover;orb(q[0]*AU,q[1],q[2],q[5],q[4]-q[5],M,out);return out}
-function lunaEl(d){return[384.4,.0549,5.145*D2R,(125.08-.0529538083*d)*D2R,(318.15+.1643573223*d)*D2R,(115.3654+13.0649929509*d)*D2R]}
+// Lune : principaux termes de la théorie lunaire de Meeus (Astronomical Algorithms, chap. 47), précise à la minute d'arc près.
+// Colonnes : multiples de D, M, M', F, puis longitude (1e-6 °) et distance (m). Le temps terrestre est en avance d'environ 69 s sur le temps universel.
+const DTT=69.2/86400;
+const MLR=[[0,0,1,0,6288774,-20905355],[2,0,-1,0,1274027,-3699111],[2,0,0,0,658314,-2955968],[0,0,2,0,213618,-569925],[0,1,0,0,-185116,48888],[0,0,0,2,-114332,-3149],
+ [2,0,-2,0,58793,246158],[2,-1,-1,0,57066,-152138],[2,0,1,0,53322,-170733],[2,-1,0,0,45758,-204586],[0,1,-1,0,-40923,-129620],[1,0,0,0,-34720,108743],[0,1,1,0,-30383,104755],
+ [2,0,0,-2,15327,10321],[0,0,1,2,-12528,0],[0,0,1,-2,10980,79661],[4,0,-1,0,10675,-34782],[0,0,3,0,10034,-23210],[4,0,-2,0,8548,-21636],[2,1,-1,0,-7888,24208],[2,1,0,0,-6766,30824],
+ [1,0,-1,0,-5163,-8379],[1,1,0,0,4987,-16675],[2,-1,1,0,4036,-12831],[2,0,2,0,3994,-10445],[4,0,0,0,3861,-11650],[2,0,-3,0,3665,14403],[0,1,-2,0,-2689,-7003],[2,0,-1,2,-2602,0],
+ [2,-1,-2,0,2390,10056],[1,0,1,0,-2348,6322],[2,-2,0,0,2236,-9884]];
+const MBT=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],
+ [0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359],[2,-1,-1,1,2463],[2,-1,0,1,2211],[2,-1,-1,-1,2065]];
+function moonGeo(d,out){ // position géocentrique de la Lune, repère écliptique J2000 de la scène (unité : 1 000 km)
+  const T=(d+DTT)/36525,r=D2R,Lp=218.3164477+481267.88123421*T-.0015786*T*T,L=Lp*r,
+    D=(297.8501921+445267.1114034*T-.0018819*T*T)*r,M=(357.5291092+35999.0502909*T-.0001536*T*T)*r,
+    Mp=(134.9633964+477198.8675055*T+.0087414*T*T)*r,F=(93.272095+483202.0175233*T-.0036539*T*T)*r,E=1-.002516*T,
+    A1=(119.75+131.849*T)*r,A2=(53.09+479264.29*T)*r,A3=(313.45+481266.484*T)*r;
+  let sl=3958*Math.sin(A1)+1962*Math.sin(L-F)+318*Math.sin(A2),sr=0,
+    sb=-2235*Math.sin(L)+382*Math.sin(A3)+175*Math.sin(A1-F)+175*Math.sin(A1+F)+127*Math.sin(L-Mp)-115*Math.sin(L+Mp);
+  for(let k=0;k<MLR.length;k++){const t=MLR[k],a=t[0]*D+t[1]*M+t[2]*Mp+t[3]*F,e=t[1]?(t[1]*t[1]>1?E*E:E):1;sl+=t[4]*e*Math.sin(a);sr+=t[5]*e*Math.cos(a)}
+  for(let k=0;k<MBT.length;k++){const t=MBT[k],a=t[0]*D+t[1]*M+t[2]*Mp+t[3]*F,e=t[1]?E:1;sb+=t[4]*e*Math.sin(a)}
+  const lam=(Lp+sl/1e6-1.3969713*T)*r,bet=sb/1e6*r,R=(385000.56+sr/1000)/1000,cb=Math.cos(bet);   // −1,397°/siècle : précession, équinoxe de la date → J2000
+  out[0]=R*cb*Math.cos(lam);out[1]=R*Math.sin(bet);out[2]=-R*cb*Math.sin(lam);return out}
 const tmpA=[0,0,0];
 function moonRel(b,d,out,Mover){ // position relative à la planète
-  if(b===MOON){const q=lunaEl(d);return orb(q[0],q[1],q[2],q[3],q[4],Mover===undefined?q[5]:Mover,out)}
+  if(b===MOON)return moonGeo(d,out);
   const m=b.mo,a=m[0]/1000,e=m[2],inc=m[3]*D2R,M=Mover===undefined?b.M0+TAU*d/m[1]:Mover;
   const E=kepler(M,e),xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E),u=b.fu,v=b.fv,P=b.par.poleV,ci=Math.cos(inc),si=Math.sin(inc);
   out[0]=u.x*xp+(v.x*ci+P.x*si)*yp;out[1]=u.y*xp+(v.y*ci+P.y*si)*yp;out[2]=u.z*xp+(v.z*ci+P.z*si)*yp;return out}
@@ -445,7 +492,7 @@ const PLANET_F=`
 #include <common>
 #include <logdepthbuf_pars_fragment>
 uniform int uKind;uniform vec3 uSun,uC1,uC2,uC3,uC4,uAtm,uBody,uPole;uniform vec4 uP;uniform vec4 uOcc[4];
-uniform float uSunAng,uSeed,uAtmK,uClock,uBump,uPx;uniform mat3 uRot;
+uniform float uSunAng,uSeed,uAtmK,uClock,uBump,uPx;uniform vec3 uUmb;uniform mat3 uRot;
 uniform sampler2D tDay,tNight,tWater,tCloud;
 varying vec3 vObj,vW;varying vec2 vUv;
 ${NOISE}${RING}
@@ -502,6 +549,7 @@ void main(){
  if(soft>0.)dif*=.55+.45*pow(ndv,.4);
  float sh=shadow(vW-uBody);
  vec3 c=col*dif*sh*1.15+vec3(1.,.95,.85)*spec*sh*smoothstep(0.,.1,ndls)+emis;
+ c+=col*max(ndls,0.)*pow(1.-sh,3.)*uUmb; // lumière rougie par l'atmosphère terrestre (éclipse de Lune)
  float fr=pow(1.-ndv,3.);float lit=smoothstep(-.1,.3,ndls)*sh;
  c=mix(c,uAtm*lit*1.2,fr*uAtmK*.6)+uAtm*lit*fr*uAtmK*.25;
  c+=col*.012; // lumière de fond très faible côté nuit
@@ -526,14 +574,15 @@ void main(){
 const ATM_F=`
 #include <common>
 #include <logdepthbuf_pars_fragment>
-uniform vec3 uSun,uBody,uAtm,uSet;uniform float uR,uH,uK;
+uniform vec3 uSun,uBody,uAtm,uSet;uniform float uR,uH,uK,uSunAng;uniform vec4 uOcc[4];
 varying vec3 vObj,vW;
+float occ(vec3 p){float s=1.;for(int i=0;i<4;i++){vec4 o=uOcc[i];if(o.w>0.){vec3 d=o.xyz-p;float t=dot(d,uSun);if(t>0.){float h=length(d-uSun*t);float pen=t*uSunAng+o.w*.015;s*=smoothstep(o.w-pen,o.w+pen,h);}}}return s;}
 void main(){
 #include <logdepthbuf_fragment>
  vec3 V=normalize(vW);float tc=dot(uBody,V);vec3 cp=V*tc-uBody;float b=length(cp);
  float dens=b>uR?exp(-(b-uR)/uH):.10+.7*pow(b/uR,14.);
  vec3 n=b>uR?cp/b:normalize(vW-uBody);float sd=dot(n,uSun);
- float lit=smoothstep(-.16,.22,sd);vec3 col=mix(uSet*.45,uAtm,smoothstep(-.08,.1,sd));
+ float lit=smoothstep(-.16,.22,sd)*occ(n*uR);vec3 col=mix(uSet*.45,uAtm,smoothstep(-.08,.1,sd));   // l'ombre d'une lune assombrit aussi l'atmosphère
  gl_FragColor=vec4(col*dens*lit*uK,1.);
 }`;
 const SUN_F=`
@@ -698,13 +747,13 @@ B.forEach((b,k)=>{
       uKind:{value:s.k},uSun:{value:new THREE.Vector3(1,0,0)},uC1:{value:c[0]},uC2:{value:c[1]},uC3:{value:c[2]},uC4:{value:c[3]||c[0]},
       uAtm:{value:b.atm?lin(b.atm[0]):new THREE.Color(0)},uAtmK:{value:b.atm?b.atm[1]:0},uBody:{value:b.rel},uPole:{value:b.poleV},
       uP:{value:new THREE.Vector4().fromArray(s.P)},uOcc:{value:[0,1,2,3].map(()=>new THREE.Vector4())},uRing:{value:new THREE.Vector4(0,0,0,b.ring||0)},
-      uSunAng:{value:.0046},uSeed:{value:k*1.37+.5},uClock:clockU,uBump:{value:s.bump||0},uPx:{value:100},uRot:{value:new THREE.Matrix3()},
+      uSunAng:{value:.0046},uUmb:{value:b.id==='lune'?new THREE.Vector3(.42,.085,.022):new THREE.Vector3()},uSeed:{value:k*1.37+.5},uClock:clockU,uBump:{value:s.bump||0},uPx:{value:100},uRot:{value:new THREE.Matrix3()},
       tDay:{value:white},tNight:{value:white},tWater:{value:white},tCloud:{value:white}}});
   }
   b.mesh=new THREE.Mesh(sphere,b.mat);b.mesh.frustumCulled=false;b.mesh.scale.set(b.Rm,b.Rm*(b.obl||1),b.Rm);scene.add(b.mesh);
   if(b.atm&&!b.obl){const H=b.Rm*b.atm[2];
     b.amat=new THREE.ShaderMaterial({vertexShader:VERT,fragmentShader:ATM_F,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-      uniforms:{uSun:b.mat.uniforms.uSun,uBody:{value:b.rel},uAtm:{value:lin(b.atm[0])},uSet:{value:b===EARTH?lin('#ff7a3a'):lin(b.atm[0])},uR:{value:b.Rm},uH:{value:H},uK:{value:b.atm[1]*.8}}});
+      uniforms:{uSun:b.mat.uniforms.uSun,uBody:{value:b.rel},uAtm:{value:lin(b.atm[0])},uSet:{value:b===EARTH?lin('#ff7a3a'):lin(b.atm[0])},uR:{value:b.Rm},uH:{value:H},uK:{value:b.atm[1]*.8},uOcc:b.mat.uniforms.uOcc,uSunAng:b.mat.uniforms.uSunAng}});
     b.amesh=new THREE.Mesh(sphere,b.amat);b.amesh.frustumCulled=false;const sR=b.Rm+H*7;b.amesh.scale.set(sR,sR*(b.obl||1),sR);b.amesh.renderOrder=2;scene.add(b.amesh)}
   if(b.ring){const io=b.ring===1?[66,141.5]:[41,52];
     const g=new THREE.RingGeometry(io[0],io[1],256,1);g.rotateX(-Math.PI/2);
@@ -876,7 +925,8 @@ B.forEach(b=>{ if(!b.par)return;const n=b.mo?256:ORB_N;
 const oT=[0,0,0];
 function buildOrbit(b,d){const a=b.og.attributes.position.array,n=a.length/3-1;
   // On échantillonne en anomalie moyenne à partir de la position actuelle : le tracé passe exactement par l'astre.
-  let M0;if(b.mo){M0=b===MOON?lunaEl(d)[5]:b.M0+TAU*d/b.mo[1]}else{const q=planetEl(b,d);M0=q[3]-q[4]}
+  if(b===MOON){for(let k=0;k<=n;k++){moonGeo(d+27.321661*k/n,oT);a[k*3]=oT[0];a[k*3+1]=oT[1];a[k*3+2]=oT[2]}b.og.attributes.position.needsUpdate=true;b.od=d;return}   // la Lune : son vrai trajet sur un mois
+  let M0;if(b.mo){M0=b.M0+TAU*d/b.mo[1]}else{const q=planetEl(b,d);M0=q[3]-q[4]}
   for(let k=0;k<=n;k++){const M=M0+TAU*k/n;if(b.mo)moonRel(b,d,oT,M);else planetPos(b,d,oT,M);a[k*3]=oT[0];a[k*3+1]=oT[1];a[k*3+2]=oT[2]}
   b.og.attributes.position.needsUpdate=true;b.od=d}
 
@@ -1037,9 +1087,11 @@ const TOURS=[
 const panel=$('panel'),capBar=$('capBar').firstElementChild;let pmode=null,tour=null;
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function openPanel(m){
-  if(!m||pmode===m){panel.hidden=true;pmode=null;$('bFind').setAttribute('aria-pressed',false);$('bTour').setAttribute('aria-pressed',false);return}
+  const PB={find:'bFind',tour:'bTour',agenda:'bAgenda'};
+  if(!m||pmode===m){panel.hidden=true;pmode=null;Object.values(PB).forEach(id=>$(id).setAttribute('aria-pressed',false));return}
   pmode=m;panel.hidden=false;panel.textContent='';panel.style.top=($('tools').getBoundingClientRect().bottom+8)+'px';
-  $('bFind').setAttribute('aria-pressed',m==='find');$('bTour').setAttribute('aria-pressed',m==='tour');
+  Object.keys(PB).forEach(k=>$(PB[k]).setAttribute('aria-pressed',m===k));panel.classList.toggle('wide',m==='agenda');panel.scrollTop=0;
+  if(m==='agenda'){renderAgenda();return}
   if(m==='find'){const q=document.createElement('input');q.id='q';q.type='search';q.placeholder="Nom ou type d'astre";q.autocomplete='off';q.setAttribute('aria-label','Chercher un astre');
     const list=document.createElement('div');panel.append(q,list);
     const fill=()=>{const v=norm(q.value.trim());list.textContent='';
@@ -1048,7 +1100,160 @@ function openPanel(m){
     q.addEventListener('input',fill);q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=list.querySelector('button');if(f)f.click()}else if(e.key==='Escape')openPanel(null)});
     fill();if(S.W>=720)q.focus()}
   else TOURS.forEach(T=>{const e=document.createElement('button');e.className='it col';const s=document.createElement('span');s.textContent=T.s;e.append(T.n,s);e.addEventListener('click',()=>{openPanel(null);tourStart(T)});panel.appendChild(e)})}
-$('bFind').onclick=()=>openPanel('find');$('bTour').onclick=()=>openPanel('tour');
+$('bFind').onclick=()=>openPanel('find');$('bTour').onclick=()=>openPanel('tour');$('bAgenda').onclick=()=>openPanel('agenda');
+
+/* ---- agenda : éclipses (catalogue NASA), étoiles filantes, oppositions des planètes ----
+   Les circonstances locales (pourcentage, heures, visibilité) sont calculées ici avec les positions du Soleil et de la Lune. */
+const ECL=[ // [maximum en temps terrestre, s = Soleil / l = Lune, T totale A annulaire P partielle N pénombrale, durée centrale ou durées (min) partielle/totale/pénombrale, où la voir, bande centrale, particularité]
+['2027-02-06T16:00:48','s','A','7 min 51 s',"Amérique du Sud, Antarctique, ouest et sud de l'Afrique","Chili, Argentine et océan Atlantique","La phase annulaire dure jusqu'à 7 min 51 s ; le maximum a lieu au-dessus de l'Atlantique, au large du sud du Brésil."],
+['2027-02-20T23:14:06','l','N',[0,0,241],"Amériques, Europe, Afrique, Asie",null,"La Lune ne frôle que la pénombre : un léger voile sombre sur un bord, difficile à remarquer à l'œil nu."],
+['2027-07-18T16:04:09','l','N',[0,0,12],"Est de l'Afrique, Asie, Australie, Pacifique",null,"La Lune effleure à peine la pénombre pendant 12 minutes : invisible à l'œil nu."],
+['2027-08-02T10:07:50','s','T','6 min 23 s',"Afrique, Europe, Moyen-Orient, ouest et sud de l'Asie","Maroc, sud de l'Espagne, Algérie, Libye, Égypte, Arabie saoudite, Yémen, Somalie","Une totalité exceptionnellement longue : jusqu'à 6 min 23 s près de Louxor, en Égypte. La bande passe tout près de la France, par le sud de l'Espagne."],
+['2027-08-17T07:14:59','l','N',[0,0,219],"Pacifique, Amériques",null,"Un léger assombrissement d'un bord de la Lune."],
+['2028-01-12T04:14:13','l','P',[56,0],"Amériques, Europe, Afrique",null,"Une toute petite morsure : à peine 7 % du diamètre de la Lune entre dans l'ombre."],
+['2028-01-26T15:08:58','s','A','10 min 27 s',"Est de l'Amérique du Nord, Amériques centrale et du Sud, ouest de l'Europe, nord-ouest de l'Afrique","Équateur, Pérou, Brésil, Suriname, puis Espagne et Portugal","L'anneau peut durer jusqu'à 10 min 27 s au-dessus de l'Amérique du Sud. La bande finit sa course en Espagne et au Portugal."],
+['2028-07-06T18:20:57','l','P',[141,0],"Europe, Afrique, Asie, Australie",null,"Près de 40 % du diamètre de la Lune passe dans l'ombre de la Terre."],
+['2028-07-22T02:56:39','s','T','5 min 10 s',"Asie du Sud-Est, Indonésie, Australie, Nouvelle-Zélande","Australie, du nord-ouest au sud-est, puis Nouvelle-Zélande","Jusqu'à 5 min 10 s de totalité. La bande passe en plein sur Sydney."],
+['2028-12-31T16:53:15','l','T',[209,71],"Europe, Afrique, Asie, Australie, Pacifique",null,"Une Lune rouge pendant 1 h 11, la veille du jour de l'an."],
+['2029-01-14T17:13:48','s','P','',"Amérique du Nord, Amérique centrale",null,"Le Soleil est masqué jusqu'à 87 % dans le nord du Canada."],
+['2029-06-12T04:06:13','s','P','',"Arctique, Scandinavie, Alaska, nord de l'Asie, nord du Canada",null,"Une éclipse des hautes latitudes : jusqu'à 46 % du Soleil masqué, près du pôle Nord."],
+['2029-06-26T03:23:22','l','T',[220,102],"Amériques, Europe, Afrique, Moyen-Orient",null,"Une éclipse très profonde : la Lune passe presque au centre de l'ombre, d'où une totalité de 1 h 42, parmi les plus longues possibles."],
+['2029-07-11T15:37:19','s','P','',"Sud du Chili et de l'Argentine",null,"Une éclipse discrète : au mieux 23 % du Soleil masqué."],
+['2029-12-05T15:03:58','s','P','',"Sud de l'Argentine et du Chili, Antarctique",null,"Jusqu'à 89 % du Soleil masqué, près de l'Antarctique."],
+['2029-12-20T22:43:12','l','T',[213,54],"Amériques, Europe, Afrique, Asie",null,"54 minutes de totalité, en soirée depuis l'Europe."],
+['2030-06-01T06:29:13','s','A','5 min 21 s',"Europe, nord de l'Afrique, Moyen-Orient, Asie, Arctique, Alaska","Algérie, Tunisie, Grèce, Turquie, Russie, nord de la Chine, Japon","Un anneau de 5 min 21 s au plus. Depuis la France, l'éclipse est partielle, tôt le matin."],
+['2030-06-15T18:34:34','l','P',[144,0],"Europe, Afrique, Asie, Australie",null,"La moitié du diamètre de la Lune passe dans l'ombre."],
+['2030-11-25T06:51:37','s','T','3 min 44 s',"Sud de l'Afrique, sud de l'océan Indien, Indonésie, Australie, Antarctique","Botswana, Afrique du Sud, Australie","Jusqu'à 3 min 44 s de totalité."],
+['2030-12-09T22:28:51','l','N',[0,0,0],"Amériques, Europe, Afrique, Asie",null,"Un léger assombrissement d'un bord de la Lune."]
+].map(a=>({id:'e'+a[0].slice(0,10),k:a[1]==='s'?'sun':'moon',st:a[2],d:Date.parse(a[0]+'Z')/864e5-10957.5-DTT,dur:a[3],where:a[4],path:a[5],note:a[6]}));
+const ETXT={
+ sunT:["Éclipse totale de Soleil","La Lune passe exactement devant le Soleil et le cache entièrement. Pendant quelques minutes, le jour devient nuit, la couronne solaire apparaît et les étoiles se montrent. Seule une bande de quelques centaines de kilomètres de large voit la totalité ; tout autour, l'éclipse n'est que partielle."],
+ sunA:["Éclipse annulaire de Soleil","La Lune passe devant le Soleil, mais elle est alors loin de la Terre et paraît un peu plus petite que lui : il reste un anneau de lumière autour d'elle. Le ciel ne s'assombrit presque pas."],
+ sunP:["Éclipse partielle de Soleil","L'ombre de la Lune passe à côté de la Terre : nulle part le Soleil n'est entièrement caché. Il prend la forme d'un croissant plus ou moins fin."],
+ moonT:["Éclipse totale de Lune","La Lune entre entièrement dans l'ombre de la Terre. Elle ne disparaît pas : elle devient rouge cuivré, éclairée par la lumière du Soleil filtrée et déviée par l'atmosphère terrestre, comme si tous les levers et couchers de Soleil de la Terre l'éclairaient à la fois. Elle se regarde à l'œil nu, sans protection, depuis toute la moitié de la Terre où il fait nuit."],
+ moonP:["Éclipse partielle de Lune","Une partie seulement de la Lune entre dans l'ombre de la Terre : une « morsure » sombre, aux contours flous, grignote son bord puis se retire. Elle se regarde à l'œil nu."],
+ moonN:["Éclipse pénombrale de Lune","La Lune ne traverse que la pénombre, la zone où la Terre ne cache qu'une partie du Soleil. Elle s'assombrit très légèrement, souvent sans que l'on s'en aperçoive."]};
+const SHW=[ // [nom, mois, jour du soir du maximum, taux horaire théorique, radiant, origine, conseil]
+['Quadrantides',1,3,110,'du Bouvier',"l'astéroïde 2003 EH1","Le maximum est très bref, quelques heures seulement. À guetter en fin de nuit, au nord-est."],
+['Lyrides',4,21,18,'de la Lyre',"la comète C/1861 G1 Thatcher","Une pluie modeste mais ancienne : elle est observée depuis plus de 2 600 ans. Meilleure en fin de nuit."],
+['Êta Aquarides',5,5,50,'du Verseau',"la comète de Halley","Le radiant reste bas depuis la France : on ne voit qu'une partie des météores, juste avant l'aube."],
+['Perséides',8,12,100,'de Persée',"la comète 109P/Swift-Tuttle","La pluie d'étoiles filantes la plus suivie de l'année, par nuits d'été. Les météores sont plus nombreux après minuit."],
+['Orionides',10,20,20,"d'Orion","la comète de Halley","Des météores très rapides, à 66 km/s. Meilleure entre 2 h et l'aube."],
+['Léonides',11,16,15,'du Lion',"la comète 55P/Tempel-Tuttle","D'ordinaire modeste, mais célèbre pour ses tempêtes de milliers de météores par heure, comme en 1833, 1966 et 2001."],
+['Géminides',12,13,150,'des Gémeaux',"l'astéroïde (3200) Phaéthon","La pluie la plus riche de l'année, et l'une des rares visibles dès 22 h. Il fait froid : prévoyez de quoi vous couvrir."]];
+const OPP={mars:"Le meilleur moment de l'année pour observer Mars au télescope : ses calottes polaires et ses grandes régions sombres deviennent visibles.",jupiter:"Ses quatre grandes lunes se voient aux jumelles, alignées de part et d'autre de la planète.",saturne:"Ses anneaux sont visibles dans une petite lunette.",uranus:"Visible aux jumelles, à la limite de l'œil nu sous un ciel bien noir.",neptune:"Trop faible pour l'œil nu : il faut des jumelles puissantes ou un télescope."};
+const CITIES=[['Paris',48.857,2.352],['Lyon',45.764,4.836],['Marseille',43.296,5.370],['Toulouse',43.605,1.444],['Bordeaux',44.838,-.579],['Nantes',47.218,-1.554],['Lille',50.629,3.057],['Strasbourg',48.573,7.752],['Nice',43.710,7.262],['Brest',48.390,-4.486],['Ajaccio',41.919,8.739]];
+let LOC={n:'Lyon',lat:45.764,lon:4.836},agFilter='all',agCache={};
+try{const v=JSON.parse(localStorage.getItem('cosmos-lieu'));if(v&&isFinite(v.lat)&&isFinite(v.lon))LOC=v}catch(e){}
+const qO=new THREE.Quaternion(),vU=new THREE.Vector3(),eP=[0,0,0],mP=[0,0,0];
+function sky(d,loc){ // Soleil et Lune vus depuis un lieu : écart angulaire, rayons apparents et hauteurs (°)
+  bodyPos(EARTH,d,eP);moonGeo(d,mP);bodyQuat(EARTH,d,qO);
+  const la=loc.lat*D2R,lo=loc.lon*D2R;vU.set(Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo)).applyQuaternion(qO);
+  const R=EARTH.Rm,ox=eP[0]+vU.x*R,oy=eP[1]+vU.y*R,oz=eP[2]+vU.z*R,sx=-ox,sy=-oy,sz=-oz,mx=eP[0]+mP[0]-ox,my=eP[1]+mP[1]-oy,mz=eP[2]+mP[2]-oz,
+    ds=Math.hypot(sx,sy,sz),dm=Math.hypot(mx,my,mz);
+  return{sep:Math.acos(Math.min(1,(sx*mx+sy*my+sz*mz)/(ds*dm))),rs:Math.asin(SUN.Rm/ds),rm:Math.asin(MOON.Rm/dm),
+    hs:Math.asin((sx*vU.x+sy*vU.y+sz*vU.z)/ds)/D2R,hm:Math.asin((mx*vU.x+my*vU.y+mz*vU.z)/dm)/D2R}}
+function cover(r1,r2,s){ // part de la surface du Soleil (rayon r1) cachée par la Lune (rayon r2), centres à s
+  if(s>=r1+r2)return 0;if(s<=Math.abs(r1-r2))return r2>=r1?1:r2*r2/(r1*r1);
+  const a=r1*r1*Math.acos((s*s+r1*r1-r2*r2)/(2*s*r1))+r2*r2*Math.acos((s*s+r2*r2-r1*r1)/(2*s*r2))-.5*Math.sqrt((-s+r1+r2)*(s+r1-r2)*(s-r1+r2)*(s+r1+r2));
+  return a/(Math.PI*r1*r1)}
+function solarLocal(e,loc){let c1=null,c4=null,u1=null,u2=null,mx=null;
+  for(let m=-240;m<=240;m++){const d=e.d+m/1440,s=sky(d,loc),ov=s.rs+s.rm-s.sep;if(ov<=0)continue;
+    if(c1===null)c1=d;c4=d;if(s.hs<=-.8)continue;if(u1===null)u1=d;u2=d;
+    const f=cover(s.rs,s.rm,s.sep);if(!mx||f>mx.f)mx={d,f,cen:s.sep<Math.abs(s.rm-s.rs)?(s.rm>s.rs?'totale':'annulaire'):''}}
+  return{c1,c4,u1,u2,mx}}
+function lunarLocal(e,loc){const P=e.dur[0]||e.dur[2]||0,T=e.dur[1]||0,a=e.d-P/2880,b=e.d+P/2880,up=d=>sky(d,loc).hm>0,r={P,T,a,b};
+  if(!P){r.all=r.any=up(e.d);r.tot=false;return r}
+  let n=0,k=0,rise=null,set=null,prev=null,tUp=false;
+  for(let d=a;d<=b+1e-9;d+=1/720){const u=up(d);k++;if(u){n++;if(T&&Math.abs(d-e.d)<=T/2880)tUp=true}
+    if(prev!==null&&u!==prev){if(u)rise=d;else set=d}prev=u}
+  r.all=n===k;r.any=n>0;r.rise=rise;r.set=set;r.tot=tUp;return r}
+function elong(b,d){bodyPos(EARTH,d,eP);bodyPos(b,d,mP);const lp=Math.atan2(-(mP[2]-eP[2]),mP[0]-eP[0]),ls=Math.atan2(eP[2],-eP[0]);return(((lp-ls)/D2R-180)%360+540)%360-180}
+function agendaEvents(){const now=nowD(),day=Math.floor(now);if(agCache.day===day)return agCache.list;
+  const L=ECL.filter(e=>e.d>now-.2).slice();
+  const y0=new Date().getFullYear();   // étoiles filantes des 12 prochains mois, avec la phase de la Lune la nuit du maximum
+  for(let y=y0;y<=y0+1;y++)SHW.forEach(s=>{const d=Date.UTC(y,s[1]-1,s[2]+1,1)/864e5-10957.5;if(d<now-.5||d>now+366)return;
+    bodyPos(EARTH,d,eP);moonGeo(d,mP);const c=-(eP[0]*mP[0]+eP[1]*mP[1]+eP[2]*mP[2])/(Math.hypot(eP[0],eP[1],eP[2])*Math.hypot(mP[0],mP[1],mP[2])),
+      ill=(1-c)/2,lm=Math.atan2(-mP[2],mP[0]),ls=Math.atan2(eP[2],-eP[0]),wax=((lm-ls)%TAU+TAU)%TAU<Math.PI;
+    L.push({id:'m'+y+s[0],k:'shw',d,s,ill,wax,y})});
+  ['mars','jupiter','saturne','uranus','neptune'].forEach(id=>{const b=byId[id];let pv=elong(b,now);   // oppositions des 3 prochaines années, calculées
+    for(let d=now+2;d<now+1100;d+=2){const f=elong(b,d);if(pv>0&&f<=0&&pv-f<30){let lo=d-2,hi=d;for(let i=0;i<30;i++){const m=(lo+hi)/2;if(elong(b,m)>0)lo=m;else hi=m}
+      const t=(lo+hi)/2;bodyPos(EARTH,t,eP);bodyPos(b,t,mP);L.push({id:'o'+id+Math.round(t),k:'opp',d:t,b,au:Math.hypot(mP[0]-eP[0],mP[1]-eP[1],mP[2]-eP[2])/AU})}pv=f}});
+  L.sort((x,y)=>x.d-y.d);agCache={day,list:L};return L}
+const dfL=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}),dfH=new Intl.DateTimeFormat('fr-FR',{hour:'numeric',minute:'2-digit'}),dfDM=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long'});
+const toDate=d=>new Date((d+10957.5)*864e5),hm=d=>dfH.format(toDate(d)).replace(':',' h ');
+function inDays(d){const n=Math.round(d-nowD());if(n<=0)return"aujourd'hui";if(n===1)return'demain';if(n<60)return'dans '+n+' jours';const mo=Math.round(n/30.44);return mo<24?'dans '+mo+' mois':'dans '+Math.round(n/365.25)+' ans'}
+function localInfo(e){const key=e.id+'|'+LOC.lat+','+LOC.lon;if(agCache[key])return agCache[key];const at='depuis '+LOC.n;let s,full;
+  if(e.k==='sun'){const r=solarLocal(e,LOC);
+    if(!r.c1){s='Non visible '+at;full="Non visible "+at+" : l'ombre de la Lune passe trop loin."}
+    else if(!r.mx){s='Non visible '+at;full='Non visible '+at+" : l'éclipse a lieu quand le Soleil est couché."}
+    else{const p=Math.round(r.mx.f*100);
+      if(r.mx.cen){s='Éclipse '+r.mx.cen+' '+at+' !';full=s+' Maximum à '+hm(r.mx.d)+'.'}
+      else if(p<1){s='À peine visible '+at+' (moins de 1 %)';full=s+'.'}
+      else{s=(e.k==='sun'?'':'')+p+' % du Soleil masqué '+at+', à '+hm(r.mx.d);
+        full=at[0].toUpperCase()+at.slice(1)+' : '+p+' % du Soleil masqué au maximum, à '+hm(r.mx.d)+'. Début à '+hm(r.u1)+', fin à '+hm(r.u2)+'.'}
+      if(r.u1-r.c1>1/1440)full+=' Le Soleil se lève alors que l\'éclipse a déjà commencé.';
+      if(r.c4-r.u2>1/1440)full+=' Le Soleil se couche avant la fin de l\'éclipse.';
+      s={t:s,ok:p>=1}}}
+  else{const r=lunarLocal(e,LOC),A=at[0].toUpperCase()+at.slice(1);
+    if(!r.any){s='Non visible '+at;full='Non visible '+at+' : la Lune est sous l\'horizon pendant l\'éclipse.'}
+    else if(e.st==='N'){s={t:'Lune levée au maximum, '+at,ok:true};full=A+' : la Lune est levée au maximum, à '+hm(e.d)+'.'}
+    else{const ph=e.st==='T'?'Phase partielle de '+hm(r.a)+' à '+hm(r.b)+', totalité de '+hm(e.d-r.T/2880)+' à '+hm(e.d+r.T/2880)+'.':'Phase partielle de '+hm(r.a)+' à '+hm(r.b)+', maximum à '+hm(e.d)+'.';
+      if(r.all){s={t:'Visible en entier '+at,ok:true};full=A+' : visible du début à la fin. '+ph}
+      else{s={t:'Visible en partie '+at,ok:true};full=A+' : visible en partie. '+ph+(r.rise?' La Lune se lève vers '+hm(r.rise)+', l\'éclipse déjà commencée.':'')+(r.set?' La Lune se couche vers '+hm(r.set)+', avant la fin.':'');
+        if(e.st==='T'&&!r.tot)full+=' La totalité n\'est pas visible d\'ici.'}}}
+  return agCache[key]={s,full}}
+function evItem(e){const det=document.createElement('details');det.className='ev';const sm=document.createElement('summary'),bd=document.createElement('div');bd.className='evb';
+  let date,title,col,sub,cls='',body=[];const P=(k,t,c)=>body.push('<p'+(c?' class="'+c+'"':'')+'>'+(k?'<span class="k">'+k+'</span>':'')+t+'</p>');
+  if(e.k==='sun'||e.k==='moon'){const x=ETXT[e.k+e.st],li=localInfo(e);date=dfL.format(toDate(e.d));title=x[0];col=e.k==='sun'?'#ffb84d':'#e8664a';
+    sub=typeof li.s==='string'?li.s:li.s.t;if(li.s.ok)cls=' ok';
+    P('Où la voir',e.where+'.');if(e.path)P(e.st==='T'?'Bande de totalité':'Bande de l\'anneau',e.path+'.');if(e.note)P('À noter',e.note);
+    P('Depuis votre lieu',li.full);P('Ce qui se passe',x[1]);
+    if(e.k==='sun')P('',"Ne regardez jamais le Soleil sans lunettes d'éclipse aux normes ISO 12312-2, même presque entièrement caché.",'warn')}
+  else if(e.k==='shw'){const s=e.s,p=Math.round(e.ill*100),q=e.ill<.3?'favorables':e.ill<.65?'moyennes':'défavorables : la Lune gênera';
+    date='Nuit du '+s[2]+' au '+dfDM.format(toDate(e.d))+' '+e.y;title=s[0]+' · étoiles filantes';col='#9fd0ff';sub='Jusqu\'à '+s[3]+' météores par heure · Lune à '+p+' %';if(e.ill<.3)cls=' ok';
+    P('Origine',"Les poussières laissées par "+s[5]+" s'embrasent en entrant dans l'atmosphère, vers 100 km d'altitude. Elles semblent toutes venir de la constellation "+s[4]+'.');
+    P('Conditions','Lune éclairée à '+p+' % ('+(e.wax?'croissante':'décroissante')+') la nuit du maximum : conditions '+q+'.');
+    P('Conseils',s[6]+' Le taux de '+s[3]+' par heure suppose un ciel parfaitement noir : loin des villes, on en voit souvent deux fois moins. Laissez vos yeux s\'habituer au noir une vingtaine de minutes, et regardez une grande partie du ciel.');
+    P('',"Date moyenne du maximum, à un jour près.",'warn')}
+  else{const b=e.b;date=dfL.format(toDate(e.d));title=b.n+' à l\'opposition';col=b.col;sub='Visible toute la nuit · '+nf(e.au,2)+' UA de la Terre';
+    P('Ce qui se passe',"La Terre passe entre le Soleil et "+b.n+". La planète se lève au coucher du Soleil, reste visible toute la nuit et brille de tout son éclat : c'est le meilleur moment pour l'observer.");
+    P('Distance',nf(e.au,2)+' UA, soit '+nf(e.au*149.6,0)+' millions de km.');P('À l\'œil',OPP[b.id]);
+    P('',"Date calculée par COSMOS à partir des orbites des planètes, à un jour près.",'warn')}
+  sm.innerHTML='<div class="evd">'+date+'<span>'+inDays(e.d)+'</span></div><div class="evt" style="--c:'+col+'"><i></i>'+title+'<em>+</em></div><div class="evs'+cls+'">'+sub+'</div>';
+  bd.innerHTML=body.join('');
+  if(e.k!=='shw'){const g=document.createElement('button');g.className='go';g.textContent='Voir dans COSMOS';g.addEventListener('click',()=>showEvent(e,title));bd.appendChild(g)}
+  det.append(sm,bd);return det}
+function renderAgenda(msg){panel.textContent='';const bar=document.createElement('div');bar.className='agbar';
+  const lb=document.createElement('label');lb.htmlFor='lieu';lb.textContent='Lieu';const sel=document.createElement('select');sel.id='lieu';
+  CITIES.forEach((c,i)=>sel.add(new Option(c[0],i)));sel.add(new Option('Ma position','geo'));
+  const ci=CITIES.findIndex(c=>c[0]===LOC.n);if(ci>=0)sel.value=ci;else{sel.add(new Option(LOC.n,'cur'),sel.options.length-1);sel.value='cur'}
+  sel.onchange=()=>{const v=sel.value;if(v==='geo'){
+      if(!navigator.geolocation){renderAgenda('Votre appareil ne donne pas sa position.');return}
+      navigator.geolocation.getCurrentPosition(p=>setLoc({n:'votre position',lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3)}),
+        ()=>renderAgenda("Position indisponible : autorisez la localisation pour ce site dans les réglages du navigateur, ou choisissez une ville."),{timeout:15000,maximumAge:6e5})}
+    else if(v!=='cur'){const c=CITIES[+v];setLoc({n:c[0],lat:c[1],lon:c[2]})}};
+  const row=document.createElement('div');row.className='agrow';row.append(lb,sel);bar.append(row);
+  [['all','Tout'],['ecl','Éclipses'],['shw','Étoiles filantes'],['opp','Planètes']].forEach(f=>{const b=document.createElement('button');b.className='fl';b.textContent=f[1];b.setAttribute('aria-pressed',agFilter===f[0]);
+    b.addEventListener('click',()=>{agFilter=f[0];renderAgenda()});bar.appendChild(b)});
+  panel.appendChild(bar);if(msg){const m=document.createElement('p');m.className='agmsg';m.textContent=msg;panel.appendChild(m)}
+  const ok=e=>agFilter==='all'||(agFilter==='ecl'?e.k==='sun'||e.k==='moon':e.k===agFilter);
+  agendaEvents().filter(ok).forEach(e=>panel.appendChild(evItem(e)));
+  const n=document.createElement('p');n.className='note';n.textContent="Éclipses : catalogue de la NASA (F. Espenak). Les pourcentages, les heures et la visibilité depuis votre lieu sont calculés par COSMOS, à quelques minutes près. Heures affichées à l'heure de votre appareil.";panel.appendChild(n)}
+function setLoc(l){LOC=l;try{localStorage.setItem('cosmos-lieu',JSON.stringify(l))}catch(e){}renderAgenda()}
+let evTimer=0;
+function showEvent(e,title){openPanel(null);if(tour)tourEnd();S.d=e.d;S.paused=true;S.ri=6;renderClock();B.forEach(b=>bodyPos(b,S.d,b.pos));
+  const tg=e.k==='sun'?EARTH:e.k==='moon'?MOON:e.b,from=e.k==='sun'?MOON:EARTH;   // éclipse de Soleil : la Terre vue depuis la Lune ; sinon l'astre vu depuis la Terre
+  if(tg===S.focus)setFocus(tg,true);else setFocus(tg);
+  vA.set(from.pos[0]-tg.pos[0],from.pos[1]-tg.pos[1],from.pos[2]-tg.pos[2]).normalize();
+  if(e.k==='sun'){const sx=-EARTH.pos[0],sy=-EARTH.pos[1],sz=-EARTH.pos[2],sl=Math.hypot(sx,sy,sz),s=[sx/sl,sy/sl,sz/sl];moonGeo(S.d,mP);
+    const k=mP[0]*s[0]+mP[1]*s[1]+mP[2]*s[2],p=[mP[0]-s[0]*k,mP[1]-s[1]*k,mP[2]-s[2]*k],pl=Math.hypot(p[0],p[1],p[2]),R=EARTH.Rm;
+    if(pl<R){const a=Math.sqrt(R*R-pl*pl);vA.set(s[0]*a+p[0],s[1]*a+p[1],s[2]*a+p[2]).normalize()}   // là où l'axe de l'ombre touche la Terre
+    else vA.set(p[0]/pl*.9+s[0]*.44,p[1]/pl*.9+s[1]*.44,p[2]/pl*.9+s[2]*.44).normalize();          // éclipse partielle : l'ombre frôle le bord
+    S.distT=R*2.3;if(S.tr>=1)S.dist=S.distT}
+  const y1=Math.atan2(vA.x,vA.z)+(e.k==='moon'?.12:0),p1=Math.asin(Math.max(-1,Math.min(1,vA.y)));
+  if(S.tr>=1){S.yaw=y1;S.pitch=p1;S.aim=null}else{let dy=(y1-S.yaw)%TAU;if(dy>Math.PI)dy-=TAU;if(dy<-Math.PI)dy+=TAU;S.aim=[S.yaw,S.pitch,dy,p1]}
+  const h=$('hint');h.textContent=title+' du '+dfL.format(toDate(e.d))+' · temps arrêté'+(e.k==='opp'?'':' au maximum')+' · ▶ pour reprendre';h.hidden=false;clearTimeout(evTimer);evTimer=setTimeout(()=>{h.hidden=true},9000)}
 function tourShow(){const st=tour.T.st[tour.i],b=byId[st[0]];$('capN').textContent=tour.T.n+' · '+(tour.i+1)+' / '+tour.T.st.length;$('capT').textContent=st[1];
   tour.ref=st[2]||null;$('ref').hidden=!tour.ref;if(tour.ref)$('ref').firstElementChild.textContent=tour.ref[0];
   tour.el=0;tour.dur=8+st[1].length*.055;if(b!==S.focus)setFocus(b);else S.distT=arrive(b);
@@ -1059,7 +1264,7 @@ function tourStep(k){const i=tour.i+k;if(i>=tour.T.st.length){tourEnd();return}t
 $('tPrev').onclick=()=>tourStep(-1);$('tNext').onclick=()=>tourStep(1);$('tQuit').onclick=tourEnd;
 $('tHold').onclick=()=>{tour.hold=!tour.hold;$('tHold').textContent=tour.hold?'▶':'❚❚';$('tHold').setAttribute('aria-label',tour.hold?'Reprendre la visite':'Mettre la visite en pause')};
 window.addEventListener('hashchange',()=>{const b=byId[location.hash.slice(1)];if(b&&b!==S.focus)setFocus(b)});
-setTimeout(()=>{$('hint').hidden=true},15000);
+setTimeout(()=>{if(!evTimer)$('hint').hidden=true},15000);
 
 /* ---- gestes : glisser = tourner, molette / pincement = zoom, toucher un astre = s'y rendre ---- */
 const ptrs=new Map();let moved=0,pinch=0,downT=0;
@@ -1200,7 +1405,7 @@ function load(file,key,uni){loader.load(file,t=>{t.anisotropy=maxA;t.wrapS=THREE
 load('earth-day.jpg','day','tDay');load('earth-night.jpg','night','tNight');load('earth-water.png','water','tWater');load('earth-clouds.jpg','cloud','tCloud');
 setTimeout(()=>$('load').classList.add('off'),9000);
 fetch('stars.json').then(r=>r.json()).then(buildStars).catch(()=>{});
-window.__cosmos={AU,S,B,byId,bodyPos,setFocus,renderer,bloom,tone,LY,tourStart,TOURS,openPanel};
+window.__cosmos={AU,S,moonGeo,ECL,sky,cover,solarLocal,lunarLocal,agendaEvents,localInfo,showEvent,B,byId,bodyPos,setFocus,renderer,bloom,tone,LY,tourStart,TOURS,openPanel};
 requestAnimationFrame(frame);
 })();
 </script>
