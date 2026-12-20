@@ -292,9 +292,21 @@ B.forEach(b=>{b.cat='sol'});B[0].tint=[1,1,1];B[0].T=5772;B[0].Rs=1;
 ['betelgeuse','Bételgeuse','Supergéante rouge M1',88.793,7.407,548,764,3600,16.5,"Placée au centre du système solaire, elle engloberait l'orbite de Mars. Elle finira en supernova."],
 ['antares','Antarès','Supergéante rouge M1.5',247.352,-26.432,550,680,3660,13],
 ['rigel','Rigel','Supergéante bleue B8',78.634,-8.202,860,78.9,12100,21],
-['deneb','Deneb','Supergéante blanche A2',310.358,45.280,2615,203,8525,19,"L'une des étoiles les plus lumineuses connues : visible à l'œil nu à plus de 2 600 années-lumière."]
-].forEach(a=>{const c=bbcol(a[7]),t=c.map((v,i)=>Math.pow(v/BBS[i],2));
- B.push({id:a[0],n:a[1],t:a[2],fx:[a[3],a[4],a[5]],R:a[6]*RS,Rs:a[6],T:a[7],m:a[8]*MS,ms:a[8],d:a[9],kind:'sun',cat:'star',W:[0,14],tint:t,col:'rgb('+c.map(v=>Math.round(v*255)).join(',')+')'})});
+['deneb','Deneb','Supergéante blanche A2',310.358,45.280,2615,203,8525,19,"L'une des étoiles les plus lumineuses connues : visible à l'œil nu à plus de 2 600 années-lumière."],
+['siriusb','Sirius B','Naine blanche DA2',101.287,-16.716,8.60,.0084,25000,1.018,"Le cœur mis à nu d'une étoile morte : une naine blanche aussi massive que le Soleil, mais à peine plus grande que la Terre. Une cuillère à café de sa matière pèserait plusieurs tonnes. Elle tourne autour de Sirius A en 50 ans."],
+['altair','Altaïr','Étoile blanche A7V',297.696,8.868,16.73,1.79,7700,1.86,"Elle tourne si vite sur elle-même, 286 km/s à l'équateur, qu'elle en est aplatie : un quart plus large à l'équateur qu'aux pôles.",.8],
+['fomalhaut','Fomalhaut','Étoile blanche A3V',344.413,-29.622,25.13,1.84,8590,1.92,"Entourée d'un grand anneau de poussière glacée, photographié par Hubble puis par le télescope James Webb."],
+['pollux','Pollux','Géante orange K0III',116.329,28.026,33.78,9.06,4586,1.91,"La géante la plus proche du Soleil. Une planète plus massive que Jupiter tourne autour d'elle."],
+['capella','Capella','Couple de géantes jaunes',79.172,45.998,42.9,11.98,4970,2.57,"Deux géantes jaunes qui tournent l'une autour de l'autre en 104 jours, un peu plus près l'une de l'autre que la Terre du Soleil. Seule la plus brillante est représentée."],
+['castor','Castor','Système de six étoiles',113.65,31.888,51,2.4,10286,2.76,"Ce point lumineux cache six étoiles : trois couples qui tournent les uns autour des autres. Seule la plus brillante est représentée."],
+['regulus','Régulus','Étoile bleu-blanc B8IV',152.093,11.967,79.3,3.8,12460,3.8,"Elle tourne à près de 320 km/s à l'équateur, tout près de la vitesse à laquelle elle se disloquerait.",.76],
+['achernar','Achernar','Étoile bleue B6Ve',24.429,-57.237,139,10.4,15000,6.7,"L'une des étoiles les moins rondes connues : sa rotation rapide la rend environ 50 % plus large à l'équateur qu'aux pôles.",.66],
+['spica','Spica',"Couple d'étoiles bleues",201.298,-11.161,250,7.47,25300,11.43,"Deux étoiles bleues si proches qu'elles se déforment l'une l'autre, en un tour de 4 jours. Seule la plus grosse est représentée."],
+['mira','Mira','Géante rouge variable M7',34.837,-2.977,300,330,2900,1.2,"Son éclat varie sur 332 jours : visible à l'œil nu à son maximum, elle disparaît à son minimum. Elle laisse derrière elle une traînée de gaz longue de 13 années-lumière."],
+['vycma','VY Canis Majoris','Hypergéante rouge',110.743,-25.768,3820,1420,3490,17,"L'une des plus grandes étoiles connues : à la place du Soleil, elle engloberait l'orbite de Jupiter. Son rayon exact reste débattu."],
+['r136a1','R136a1','Étoile Wolf-Rayet',84.676,-69.101,163000,40,46000,200,"L'étoile la plus massive connue, environ 200 fois le Soleil, au cœur de la nébuleuse de la Tarentule, dans le Grand Nuage de Magellan. Elle brille comme plusieurs millions de soleils."]
+].sort((x,y)=>x[5]-y[5]).forEach(a=>{const c=bbcol(a[7]),t=c.map((v,i)=>Math.pow(v/BBS[i],2));
+ B.push({id:a[0],n:a[1],t:a[2],fx:[a[3],a[4],a[5]],R:a[6]*RS,Rs:a[6],T:a[7],m:a[8]*MS,ms:a[8],d:a[9],obl:a[10],kind:'sun',cat:'star',W:[0,14],tint:t,col:'rgb('+c.map(v=>Math.round(v*255)).join(',')+')'})});
 // Exoplanètes : [id, nom, étoile, a (UA), période (j), rayon (km), masse (kg), surface]
 [['prxb','Proxima b','proxima',.04856,11.1868,1.07*RE,1.07*ME,{k:0,c:['#8a5a44','#5a3a30','#2e2422'],P:[2.5,.7,0,.4],bump:.7}],
 ['tr1b','TRAPPIST-1 b','trappist1',.01154,1.510826,1.116*RE,1.374*ME,{k:0,c:['#6e5a52','#463a36','#2a2422'],P:[3,.5,0,.8],bump:.9}],
@@ -305,8 +317,9 @@ B.forEach(b=>{b.cat='sol'});B[0].tint=[1,1,1];B[0].T=5772;B[0].Rs=1;
 ['tr1g','TRAPPIST-1 g','trappist1',.04683,12.352446,1.129*RE,1.321*ME,{k:4,c:['#e2e8ee','#a9bccb','#7f97ad'],P:[2.2,.5,0,0],bump:.3}],
 ['tr1h','TRAPPIST-1 h','trappist1',.06189,18.772866,.755*RE,.326*ME,{k:4,c:['#eef2f6','#c2ccd6','#98a6b6'],P:[3,.4,0,0],bump:.35}],
 ['51pegb','51 Pegasi b','51peg',.0527,4.2308,1.27*RJ,.46*MJ,{k:1,c:['#6a7fb8','#3f4f8f','#2c3466','#93a6d8'],P:[9,1.2,.7,0]}],
-['epserib','Epsilon Eridani b','epseri',3.53,2690,1.0*RJ,.66*MJ,{k:1,c:['#e6d9c2','#b79a78','#8a6a4c','#f2ead9'],P:[12,1.1,.7,0]}]
-].forEach(a=>{B.push({id:a[0],n:a[1],t:'Exoplanète',p:a[2],R:a[5],m:a[6],mo:[a[3]*149597870.7,a[4],0,0],s:a[7],cat:'star',exo:1,col:a[7].c[0]})});
+['epserib','Epsilon Eridani b','epseri',3.53,2690,1.0*RJ,.66*MJ,{k:1,c:['#e6d9c2','#b79a78','#8a6a4c','#f2ead9'],P:[12,1.1,.7,0]}],
+['prxd','Proxima d','proxima',.02885,5.122,.81*RE,.26*ME,{k:0,c:['#7a5446','#4e362e','#2a201e'],P:[2.8,.6,0,.6],bump:.8}]
+].forEach(a=>{B.push({id:a[0],n:a[1],t:'Exoplanète',p:a[2],R:a[5],m:a[6],mo:[a[3]*149597870.7,a[4],0,0],s:a[7],cat:'star',exo:1,rv:/^(prx|51peg|epseri)/.test(a[0]),col:a[7].c[0]})});
 // Nébuleuses et galaxies : [id, nom, type, catégorie, AD°, Déc°, distance (al), largeur du cadre (al), image, largeur/hauteur, texte, crédit]
 [['aigle',"Nébuleuse de l'Aigle",'Nébuleuse en émission · M16','neb',274.7,-13.807,5700,75,'aigle',1,"Une pouponnière d'étoiles. Les Piliers de la Création se dressent en son centre : zoomez pour les faire apparaître.",'ESO'],
 ['piliers','Piliers de la Création','Colonnes de gaz et de poussière · M16','neb',274.7,-13.807,5699,5.6,'piliers',.959,"Trois colonnes de gaz froid sculptées par le rayonnement d'étoiles jeunes. La plus haute mesure environ 4 années-lumière. Image Hubble de 2014, en lumière visible.",'NASA, ESA, Hubble Heritage Team (STScI/AURA)'],
@@ -318,10 +331,25 @@ B.forEach(b=>{b.cat='sol'});B[0].tint=[1,1,1];B[0].T=5772;B[0].Rs=1;
 ['omega','Nébuleuse Oméga','Nébuleuse en émission · M17','neb',275.196,-16.172,5500,55,'omega',1.778,"L'une des régions de formation d'étoiles les plus brillantes et massives de la Voie lactée.",'ESO'],
 ['haltere',"Nébuleuse de l'Haltère",'Nébuleuse planétaire · M27','neb',299.901,22.721,1360,3.6,'haltere',.992,"La première nébuleuse planétaire découverte, par Charles Messier en 1764.",'ESO'],
 ['voielactee','Voie lactée','Galaxie spirale barrée','gal',266.405,-28.936,26700,110000,null,1,"Notre galaxie : 100 à 400 milliards d'étoiles dans un disque d'environ 100 000 années-lumière. Le Soleil se trouve à 26 700 années-lumière du centre et en fait le tour en 230 millions d'années. La forme des bras est ici un modèle : personne n'a jamais vu la Voie lactée de l'extérieur.",null],
-['andromede',"Galaxie d'Andromède",'Galaxie spirale · M31','gal',10.685,41.269,2.537e6,200000,'andromede',1.522,"La grande galaxie la plus proche, et l'objet le plus lointain visible à l'œil nu. Elle se rapproche de la Voie lactée à 110 km/s.",'observatoire au sol'],
+['andromede',"Galaxie d'Andromède",'Galaxie spirale · M31','gal',10.685,41.269,2.537e6,165000,'andromede',1.522,"La grande galaxie la plus proche : environ 1 000 milliards d'étoiles sur 150 000 années-lumière, et l'un des objets les plus lointains visibles à l'œil nu. Elle se rapproche de la Voie lactée à 110 km/s.",'observatoire au sol'],
 ['triangle','Galaxie du Triangle','Galaxie spirale · M33','gal',23.462,30.66,2.73e6,75000,'triangle',1,"Troisième plus grande galaxie du Groupe local, après Andromède et la Voie lactée.",'ESO'],
 ['tourbillon','Galaxie du Tourbillon','Galaxie spirale en interaction · M51','gal',202.47,47.195,2.7e7,120000,'tourbillon',1.441,"Ses bras spiraux sont renforcés par le passage de sa petite compagne, NGC 5195.",'NASA, ESA, S. Beckwith (STScI), Hubble Heritage Team'],
-['sombrero','Galaxie du Sombrero','Galaxie spirale vue par la tranche · M104','gal',189.998,-11.623,3.1e7,95000,'sombrero',1.785,"Un bulbe énorme et un anneau de poussière vu presque par la tranche.",'NASA, Hubble Heritage Team (STScI/AURA)']
+['sombrero','Galaxie du Sombrero','Galaxie spirale vue par la tranche · M104','gal',189.998,-11.623,3.1e7,95000,'sombrero',1.785,"Un bulbe énorme et un anneau de poussière vu presque par la tranche.",'NASA, Hubble Heritage Team (STScI/AURA)'],
+['falaises','Falaises cosmiques','Bord de la nébuleuse NGC 3324','neb',159.33,-58.62,7600,16,'falaises',1.778,"Le bord d'une cavité géante creusée dans le gaz par le rayonnement d'étoiles jeunes et massives. Les plus hauts « sommets » s'élèvent à environ 7 années-lumière. L'une des toutes premières images du télescope James Webb, publiée en juillet 2022.",'Données du télescope James Webb (NASA, ESA, CSA), traitement Yuval Harpaz'],
+['anneausud',"Nébuleuse de l'Anneau austral",'Nébuleuse planétaire · NGC 3132','neb',151.757,-40.436,2500,1,'anneausud',1.778,"Les coquilles de gaz soufflées par une étoile en fin de vie, au centre, à côté d'une étoile compagne. Image infrarouge du télescope James Webb.",'Données du télescope James Webb (NASA, ESA, CSA), traitement Yuval Harpaz'],
+['wr124','WR 124','Étoile Wolf-Rayet et sa nébuleuse','neb',287.38,16.86,15000,12,'wr124',1.778,"Une étoile trente fois plus massive que le Soleil éjecte ses couches externes en nuages de gaz et de poussière : une étape brève et rare, peu avant l'explosion en supernova.",'Données du télescope James Webb (NASA, ESA, CSA), traitement Yuval Harpaz'],
+['ngc346','NGC 346',"Pouponnière d'étoiles · Petit Nuage de Magellan",'neb',14.77,-72.18,200000,170,'ngc346',1.778,"Une région de formation d'étoiles dans le Petit Nuage de Magellan, une galaxie voisine pauvre en éléments lourds : un aperçu des conditions de l'Univers jeune.",'Données du télescope James Webb (NASA, ESA, CSA), traitement Yuval Harpaz'],
+['pleiades','Pléiades','Amas ouvert · M45','neb',56.75,24.117,444,16,'pleiades',1.468,"Un millier d'étoiles jeunes, âgées d'environ 100 millions d'années, et visibles à l'œil nu. Le voile bleu est un nuage de poussière qu'elles traversent par hasard et qui réfléchit leur lumière.",'collection du catalogue Messier, origine à vérifier'],
+['chouette','Nébuleuse de la Chouette','Nébuleuse planétaire · M97','neb',168.699,55.019,2030,10,'chouette',1.247,"Deux zones plus sombres y dessinent les yeux d'une chouette. Elle s'est formée il y a environ 8 000 ans, quand son étoile a soufflé ses couches externes.",'collection du catalogue Messier, origine à vérifier'],
+['m78','M78','Nébuleuse par réflexion · M78','neb',86.69,.079,1350,12,'m78',1.6,"La nébuleuse par réflexion la plus brillante du ciel : de la poussière qui renvoie la lumière bleue d'étoiles jeunes, près de la ceinture d'Orion.",'collection du catalogue Messier, origine à vérifier'],
+['petitehaltere','Petite Haltère','Nébuleuse planétaire · M76','neb',25.582,51.575,2500,6,'petitehaltere',1.019,"L'un des objets les plus faibles du catalogue de Messier : une version miniature de la nébuleuse de l'Haltère.",'collection du catalogue Messier, origine à vérifier'],
+['m13',"Grand amas d'Hercule",'Amas globulaire · M13','neb',250.423,36.461,22200,350,'m13',1.5,"Plusieurs centaines de milliers d'étoiles parmi les plus vieilles de la galaxie, serrées dans une boule de 145 années-lumière. En 1974, le radiotélescope d'Arecibo a envoyé un message radio dans sa direction.",'collection du catalogue Messier, origine à vérifier'],
+['bode','Galaxie de Bode','Galaxie spirale · M81','gal',148.888,69.065,1.18e7,130000,'bode',1.005,"Une grande spirale presque parfaite. Elle et sa voisine, la galaxie du Cigare, se sont frôlées il y a quelques centaines de millions d'années.",'collection du catalogue Messier, origine à vérifier'],
+['cigare','Galaxie du Cigare',"Galaxie à sursaut d'étoiles · M82",'gal',148.968,69.68,1.15e7,60000,'cigare',1.284,"Elle forme des étoiles environ dix fois plus vite que la Voie lactée. Les filaments rouges sont des vents de gaz chassés par les explosions d'étoiles.",'collection du catalogue Messier, origine à vérifier'],
+['moulinet','Galaxie du Moulinet','Galaxie spirale · M101','gal',210.802,54.349,2.09e7,200000,'moulinet',1.279,"Une spirale vue de face, environ 1,7 fois plus large que la Voie lactée.",'collection du catalogue Messier, origine à vérifier'],
+['oeilnoir',"Galaxie de l'Œil noir",'Galaxie spirale · M64','gal',194.182,21.683,1.73e7,60000,'oeilnoir',.842,"Une épaisse bande de poussière barre son cœur comme un œil au beurre noir. Son gaz extérieur tourne en sens inverse de ses étoiles, sans doute le reste d'une petite galaxie avalée.",'collection du catalogue Messier, origine à vérifier'],
+['quintette','Quintette de Stephan','Groupe de galaxies en interaction','gal',339.0,33.96,2.9e8,300000,'quintette',1.778,"Quatre galaxies qui se croisent et s'étirent, à 290 millions d'années-lumière. La cinquième du groupe, NGC 7320, n'en fait pas partie : elle est sept fois plus proche. Image infrarouge du télescope James Webb.",'Données du télescope James Webb (NASA, ESA, CSA), traitement Yuval Harpaz'],
+['rouechariot','Galaxie de la Roue de chariot','Galaxie annulaire','gal',9.42,-33.72,5e8,380000,'rouechariot',1.778,"Une petite galaxie l'a traversée de part en part : le choc a lancé une onde de formation d'étoiles, comme un caillou jeté dans l'eau. Image infrarouge du télescope James Webb.",'Données du télescope James Webb (NASA, ESA, CSA), traitement Yuval Harpaz']
 ].forEach(a=>{B.push({id:a[0],n:a[1],t:a[2],cat:a[3],fx:[a[4],a[5],a[6]],R:a[7]*LY*500,szly:a[7],img:a[8],asp:a[9],d:a[10],cred:a[11],flat:1,col:a[3]==='neb'?'#e58fb0':'#b9c6ff'})});
 B.push({id:'m87gal',n:'Galaxie M87',t:'Galaxie elliptique géante · M87',cat:'gal',fx:[187.706,12.391,5.35e7],R:22000*LY*500,szly:22000,img:'m87',asp:1,flat:1,col:'#b9c6ff',cred:'NASA, ESA, Hubble Heritage Team (STScI/AURA)',d:"Le cœur d'une galaxie de plusieurs milliers de milliards d'étoiles. Le trait bleu est un jet de matière de 5 000 années-lumière, lancé par le trou noir central M87*."});
 // Trous noirs : rayon = rayon de Schwarzschild 2GM/c² (2,953 km par masse solaire)
@@ -358,6 +386,7 @@ const CRAFT_NOTE={orb:"Altitude, inclinaison et période réelles ; la position 
  if(b.far){const f=b.far,v=eq2three(f[0],f[1]);b.dyn=(d,o)=>{const r=Math.max(1,f[2]+f[3]*(d-9131.5)/365.25)*AU;o[0]=v.x*r;o[1]=v.y*r;o[2]=v.z*r;return o}}
  if(b.l2)b.dyn=(d,o)=>{bodyPos(EARTH,d,o);const k=1+1500/Math.hypot(o[0],o[1],o[2]);o[0]*=k;o[1]*=k;o[2]*=k;return o};
  B.push(b)});
+B.find(b=>b.id==='piliers').alt={img:'piliers-webb',asp:1.778,szly:7.9,cred:'Données du télescope James Webb (NASA, ESA, CSA), traitement Yuval Harpaz',lbl:"Voir l'image du télescope Webb (infrarouge)",d:"Les mêmes piliers vus en infrarouge par le télescope James Webb en 2022 : la poussière devient en partie transparente et révèle des milliers d'étoiles, dont de très jeunes, encore enfouies."};
 const byId={};B.forEach((b,i)=>{byId[b.id]=b;b.i=i;b.pos=[0,0,0];b.rel=new THREE.Vector3();b.kids=[]});
 B.forEach(b=>{if(b.p){b.par=byId[b.p];b.par.kids.push(b)}});
 B.forEach(b=>b.kids.sort((x,y)=>(x.mo?x.mo[0]:0)-(y.mo?y.mo[0]:0)));   // lunes classées par distance à la planète
@@ -403,6 +432,7 @@ function moonRel(b,d,out,Mover){ // position relative à la planète
 const MOON_FRAC=7.342e22/(5.9724e24+7.342e22);
 function bodyPos(b,d,out){
   if(b===SUN){out[0]=out[1]=out[2]=0;return out}
+  if(b.bin||b.binOf){const o=b.bin||b.binOf,k=b.bin?o.q:o.q-1;binRel(o,d,out);out[0]=b.fp[0]+out[0]*k;out[1]=b.fp[1]+out[1]*k;out[2]=b.fp[2]+out[2]*k;return out}
   if(b.fp){out[0]=b.fp[0];out[1]=b.fp[1];out[2]=b.fp[2];return out}
   if(b.dyn)return b.dyn(d,out);
   if(b.mo){bodyPos(b.par,d,out);const r=moonRel(b,d,[0,0,0]);out[0]+=r[0];out[1]+=r[1];out[2]+=r[2];return out}
@@ -415,7 +445,7 @@ B.forEach((b,k)=>{
   if(b.pole){b.poleV=eq2three(b.pole[0],b.pole[1]);b.nodeV=eq2three(b.pole[0]+90,0)}
   else if(b.par)b.poleV=b.par.poleV;else{b.poleV=new THREE.Vector3(0,1,0);b.nodeV=new THREE.Vector3(1,0,0)}
   if(b.craft){b.star=SUN;if(b.aimId)b.aim=byId[b.aimId];if(b.ancId)b.anc=byId[b.ancId]}
-  if(b.fx){const v=eq2three(b.fx[0],b.fx[1]).multiplyScalar(b.fx[2]*LY);b.fp=[v.x,v.y,v.z];if(b.id==='alfcenb'){b.fp[0]+=3.1e6;b.fp[2]+=1.5e6}if(b.off){b.fp[0]+=b.off[0];b.fp[1]+=b.off[1];b.fp[2]+=b.off[2]}b.inMW=b.fx[2]<2e5}
+  if(b.fx){const v=eq2three(b.fx[0],b.fx[1]).multiplyScalar(b.fx[2]*LY);b.fp=[v.x,v.y,v.z];if(b.off){b.fp[0]+=b.off[0];b.fp[1]+=b.off[1];b.fp[2]+=b.off[2]}b.inMW=b.fx[2]<2e5}
 });
 B.forEach((b,k)=>{ if(b.mo&&b!==MOON){const P=b.par.poleV;b.fu=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),P);if(b.fu.lengthSq()<1e-6)b.fu.set(1,0,0);b.fu.normalize();b.fv=new THREE.Vector3().crossVectors(P,b.fu);b.M0=(k*2.399963)%TAU} });
 const mX=new THREE.Vector3(),mY=new THREE.Vector3(),mZ=new THREE.Vector3(),mM=new THREE.Matrix4();
@@ -428,6 +458,19 @@ function bodyQuat(b,d,q){
     mX.copy(b.nodeV).multiplyScalar(Math.cos(W)).addScaledVector(mZ,Math.sin(W));}
   mZ.crossVectors(mX,mY);mM.makeBasis(mX,mY,mZ);return q.setFromRotationMatrix(mM)}
 const ZECL=new THREE.Vector3(0,1,0);
+// Étoiles doubles : orbite apparente (période en années, demi-grand axe en secondes d'arc, e, i, Ω, ω, passage au périastre), masses en masses solaires.
+// Alpha du Centaure : Pourbaix et Boffin (2016) ; Sirius : Bond et al. (2017).
+const BIN={alfcenb:{p:'alfcena',P:79.91,a:17.66,e:.5208,i:79.32,O:205.06,w:232.11,T:1875.67,mA:1.1055,mB:.9373},
+ siriusb:{p:'sirius',P:50.1284,a:7.4957,e:.59142,i:136.336,O:45.4,w:149.161,T:1994.5715,mA:2.063,mB:1.018}};
+function eqv(x,y,z){return new THREE.Vector3(x,-y*Math.sin(EPS)+z*Math.cos(EPS),-(y*Math.cos(EPS)+z*Math.sin(EPS)))}
+function skyAxes(ra,de){ra*=D2R;de*=D2R;return{L:eqv(Math.cos(de)*Math.cos(ra),Math.cos(de)*Math.sin(ra),Math.sin(de)),E:eqv(-Math.sin(ra),Math.cos(ra),0),N:eqv(-Math.sin(de)*Math.cos(ra),-Math.sin(de)*Math.sin(ra),Math.cos(de))}}
+Object.keys(BIN).forEach(id=>{const o=BIN[id],b=byId[id],A=byId[o.p];Object.assign(o,skyAxes(A.fx[0],A.fx[1]));
+  o.A=o.a/206264.806*A.fx[2]*LY;o.q=o.mA/(o.mA+o.mB);b.fp=A.fp.slice();b.bin=o;A.binOf=o;o.B=b;o.Ab=A});
+function binRel(o,d,out){ // position de la compagne par rapport à l'étoile principale (repère de la scène)
+  const M=TAU*(2000+d/365.25-o.T)/o.P,E=kepler(((M%TAU)+TAU)%TAU,o.e),v=2*Math.atan2(Math.sqrt(1+o.e)*Math.sin(E/2),Math.sqrt(1-o.e)*Math.cos(E/2)),r=o.A*(1-o.e*Math.cos(E)),
+    u=v+o.w*D2R,cO=Math.cos(o.O*D2R),sO=Math.sin(o.O*D2R),ci=Math.cos(o.i*D2R),si=Math.sin(o.i*D2R),
+    x=r*(Math.cos(u)*cO-Math.sin(u)*sO*ci),y=r*(Math.cos(u)*sO+Math.sin(u)*cO*ci),z=r*Math.sin(u)*si;   // x vers le nord, y vers l'est, z dans l'axe de visée
+  out[0]=x*o.N.x+y*o.E.x+z*o.L.x;out[1]=x*o.N.y+y*o.E.y+z*o.L.y;out[2]=x*o.N.z+y*o.E.z+z*o.L.z;return out}
 
 /* ============ rendu ============ */
 const canvas=document.getElementById('gl');
@@ -841,6 +884,49 @@ galDisc.frustumCulled=false;galDisc.renderOrder=-2;galaxy.add(galDisc);
    #include <logdepthbuf_fragment>
    float f=smoothstep(.5,.1,length(gl_PointCoord-.5));gl_FragColor=vec4(vC*f*.4,1.);}`}));
   pts.frustumCulled=false;pts.renderOrder=-1;galaxy.add(pts)})();
+/* ---- Andromède en 3D : disque incliné de 77°, grand axe à 38° du nord, comme sur le ciel. Depuis la Terre, la photo prend le relais ---- */
+const AND=byId.andromede,AND3=(function(){const ax=skyAxes(AND.fx[0],AND.fx[1]),pa=38*D2R,inc=77*D2R,
+    u=ax.N.clone().multiplyScalar(Math.cos(pa)).addScaledVector(ax.E,Math.sin(pa)),w=ax.N.clone().multiplyScalar(-Math.sin(pa)).addScaledVector(ax.E,Math.cos(pa)),
+    n=ax.L.clone().multiplyScalar(-Math.cos(inc)).addScaledVector(w,Math.sin(inc)).normalize(),z=new THREE.Vector3().crossVectors(u,n);
+  const g=new THREE.Group();g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u,n,z));g.visible=false;scene.add(g);
+  const R=76*KLY,U={uFade:{value:0},uPx:{value:DPR},uDim:{value:1}};
+  const dg=new THREE.PlaneGeometry(2.2*R,2.2*R);dg.rotateX(-Math.PI/2);
+  const disc=new THREE.Mesh(dg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:U,vertexShader:VERT,fragmentShader:`
+ #include <common>
+ #include <logdepthbuf_pars_fragment>
+ uniform float uFade;varying vec2 vUv;${NOISE}
+ void main(){
+ #include <logdepthbuf_fragment>
+  vec2 p=(vUv-.5)*2.2;float r=length(p)+.001,th=atan(p.y,p.x);
+  float n=fbm(vec3(p*6.,2.)),n2=fbm(vec3(p*18.,7.));
+  float arm=pow(.5+.5*cos(2.*(th-4.*log(r))+(n-.5)*2.),3.);float ring=exp(-pow((r-.41)/.07,2.));float disc=exp(-r/.22)*smoothstep(1.05,.75,r);
+  float dust=smoothstep(.45,.7,n2)*(ring*.9+arm*.5)*smoothstep(.12,.25,r);
+  vec3 c=vec3(.66,.74,1.)*disc*(.35+1.4*arm+1.6*ring)*(.5+1.2*n);c*=1.-.7*dust;
+  c+=vec3(1.,.78,.5)*(exp(-r*r/.006)*2.+exp(-r/.06)*.4);
+  gl_FragColor=vec4(c*uFade*.3,1.);}`}));
+  disc.frustumCulled=false;disc.renderOrder=-2;g.add(disc);
+  const N=50000,r=rnd(31),pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  for(let k=0;k<N;k++){let x,y,zz,c;
+    if(k<N*.18){const s=.07*Math.abs(gauss(r))+.01,a=r()*TAU,h=gauss(r)*.045;x=s*Math.cos(a);zz=s*Math.sin(a);y=h;c=[1,.8,.55]}
+    else{let rr,th;const t=r();
+      if(t<.4){rr=.41+gauss(r)*.035;th=r()*TAU}else if(t<.75){rr=Math.min(1.05,.08-.26*Math.log(1-r()*.98));th=4*Math.log(rr)+Math.PI*Math.floor(r()*2)+gauss(r)*.22}else{rr=Math.min(1.05,.05-.25*Math.log(1-r()*.98));th=r()*TAU}
+      x=rr*Math.cos(th);zz=rr*Math.sin(th);y=gauss(r)*.008;const q=r();c=t<.75?(q<.08?[1,.45,.6]:[.7,.8,1]):[1,.9,.75]}
+    const br=.25+1.1*Math.pow(r(),4);pos[k*3]=x*R;pos[k*3+1]=y*R;pos[k*3+2]=zz*R;col[k*3]=c[0]*br;col[k*3+1]=c[1]*br;col[k*3+2]=c[2]*br}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('aCol',new THREE.BufferAttribute(col,3));
+  const pts=new THREE.Points(pg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:U,
+   vertexShader:`#include <common>
+   #include <logdepthbuf_pars_vertex>
+   attribute vec3 aCol;uniform float uPx,uFade,uDim;varying vec3 vC;void main(){vC=aCol*uFade*uDim;gl_PointSize=(1.3+uDim)*uPx;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+   #include <logdepthbuf_vertex>
+   }`,
+   fragmentShader:`#include <common>
+   #include <logdepthbuf_pars_fragment>
+   varying vec3 vC;void main(){
+   #include <logdepthbuf_fragment>
+   float f=smoothstep(.5,.1,length(gl_PointCoord-.5));gl_FragColor=vec4(vC*f*.4,1.);}`}));
+  pts.frustumCulled=false;pts.renderOrder=-1;g.add(pts);
+  return{g,U,u,L:ax.L}})();
+const ZAX=new THREE.Vector3(0,0,1),qInv=new THREE.Quaternion(),AND_IMG=-3.5*D2R;   // angle du grand axe sur la photo
 
 /* ---- petits corps : orbites képlériennes résolues dans le vertex shader ---- */
 const NB=30000,NT=3000,NK=14000,NS=NB+NT+NK;
@@ -918,6 +1004,10 @@ B.forEach(b=>{b.lc=lin(b.col)});
 
 /* ---- tracés d'orbites ---- */
 const ORB_N=720;
+Object.values(BIN).forEach(o=>{o.lines=[[o.Ab,o.q-1],[o.B,o.q]].map(([b,k])=>{const n=360,a=new Float32Array((n+1)*3),t=[0,0,0];
+  for(let j=0;j<=n;j++){binRel(o,(o.T+o.P*j/n-2000)*365.25,t);a[j*3]=t[0]*k;a[j*3+1]=t[1]*k;a[j*3+2]=t[2]*k}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));
+  const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:lin(b.col),transparent:true,opacity:.4,depthWrite:false}));l.frustumCulled=false;l.visible=false;scene.add(l);return l})});
 B.forEach(b=>{ if(!b.par)return;const n=b.mo?256:ORB_N;
   b.og=new THREE.BufferGeometry();b.og.setAttribute('position',new THREE.BufferAttribute(new Float32Array((n+1)*3),3));
   b.ol=new THREE.Line(b.og,new THREE.LineBasicMaterial({color:lin(b.col),transparent:true,opacity:.4,depthWrite:false}));
@@ -946,6 +1036,8 @@ const qA=new THREE.Quaternion(),vA=new THREE.Vector3(),isMoon=b=>!!(b.mo&&!b.cra
 const minDist=b=>b.flat?b.Rm*.1:b.kind==='bh'?b.Rm*2.2:b.craft?b.Rm*1.5:b.Rm*1.12;
 function setFocus(b,instant){if(b===S.focus&&!instant)return;S.prev=S.focus;S.focus=b;S.d0=S.dist;S.distT=arrive(b);if(!(S.tab==='moon'&&isMoon(b)))S.tab=b.cat;
   S.aim=null;
+  if(b===AND){vA.copy(AND3.L).negate();const y1=Math.atan2(vA.x,vA.z),p1=Math.asin(vA.y);let dy=(y1-S.yaw)%TAU;if(dy>Math.PI)dy-=TAU;if(dy<-Math.PI)dy+=TAU;   // on arrive sur Andromède depuis la direction de la Terre
+    if(instant){S.yaw=y1;S.pitch=p1}else S.aim=[S.yaw,S.pitch,dy,p1]}
   if(b.spot){ // on arrive face à la Grande Tache rouge quand elle est du côté éclairé
     bodyPos(b,S.d,b.pos);bodyQuat(b,S.d,qA);vA.fromArray(b.spot).applyQuaternion(qA);const r=Math.hypot(b.pos[0],b.pos[1],b.pos[2]);
     if(-(vA.x*b.pos[0]+vA.y*b.pos[1]+vA.z*b.pos[2])/r>.2){const y1=Math.atan2(vA.x,vA.z),p1=Math.asin(Math.max(-1,Math.min(1,vA.y)));let dy=(y1-S.yaw)%TAU;if(dy>Math.PI)dy-=TAU;if(dy<-Math.PI)dy+=TAU;
@@ -961,7 +1053,7 @@ const labels=$('labels');
 B.forEach(b=>{const e=document.createElement('button');e.className='lb'+(b.mo?' moon':b.cat!=='sol'?' far':'');e.textContent=b.n;e.hidden=true;e.tabIndex=-1;e.addEventListener('click',()=>setFocus(b));labels.appendChild(e);b.lb=e});
 REG.forEach(g=>{const e=document.createElement('button');e.className='lb reg';e.textContent=g.n;e.hidden=true;e.tabIndex=-1;
   e.addEventListener('click',()=>{if(tour)tourEnd();setFocus(SUN);S.distT=Math.min(MAXD,g.R*1.3/Math.tan(halfFov()))});labels.appendChild(e);g.e=e});
-const TABS=[['sol','Système solaire'],['moon','Lunes'],['craft','Engins'],['star','Étoiles'],['neb','Nébuleuses'],['ext','Extrêmes'],['gal','Galaxies']];
+const TABS=[['sol','Système solaire'],['moon','Lunes'],['craft','Engins'],['star','Étoiles'],['neb','Nébuleuses et amas'],['ext','Extrêmes'],['gal','Galaxies']];
 function renderRail(){const tb=$('tabs');tb.textContent='';
   TABS.forEach(t=>{const e=document.createElement('button');e.className='tab';e.textContent=t[1];e.setAttribute('aria-pressed',S.tab===t[0]);e.addEventListener('click',()=>{S.tab=t[0];renderRail()});tb.appendChild(e)});
   const r=$('rail');r.textContent='';
@@ -987,7 +1079,7 @@ function renderSheet(full){const b=S.focus,el=$('sheet');
       rows.push([b===MW?'Distance du centre':'Distance',fLy(b.fx[2])],[b===MW?'Diamètre':'Largeur du champ',fLy(b===MW?100000:b.szly)]);
       if(b===MW)rows.push(['Étoiles','100 à 400 milliards'],['Âge','13,6 milliards d\'années'],['Tour du Soleil','230 millions d\'années']);
       else rows.push(['Lumière partie il y a',b.fx[2]>=1e6?nf(b.fx[2]/1e6,1)+" millions d'années":nf(b.fx[2],0)+' ans']);
-      if(b.cred)note='Image : '+b.cred+'. Vue depuis la Terre ; elle reste face à vous quand vous tournez.'}
+      if(b.cred)note='Image : '+b.cred+(b===AND?". Depuis la Terre, vous voyez la photo ; tournez autour pour passer à un modèle en 3D, à la forme, à la taille et à l'orientation réelles mais aux détails imaginés.":'. Vue depuis la Terre ; elle reste face à vous quand vous tournez.')}
     else if(b.craft){b.rows.forEach(r=>rows.push(r));
       if(b.mo)rows.push(['Vitesse orbitale','<span id="lvV"></span>']);
       else rows.push(['Distance au Soleil','<span id="lvS"></span>'],['Distance à la Terre','<span id="lvE"></span>'],['Délai radio','<span id="lvR"></span>'],['Vitesse','<span id="lvV"></span>']);
@@ -1007,9 +1099,11 @@ function renderSheet(full){const b=S.focus,el=$('sheet');
       if(b.temp)rows.push(['Température',b.temp]);
       if(b.cat==='sol'&&b!==SUN)rows.push(['Distance au Soleil','<span id="lvS"></span>'],['Lumière du Soleil','<span id="lvL"></span>'],['Vitesse orbitale','<span id="lvV"></span>']);
       if(b.cat==='sol'&&b!==EARTH)rows.push(['Distance à la Terre','<span id="lvE"></span>']);
-      if(b.exo)note="Orbite, taille et masse mesurées. L'aspect de la surface est imaginé : aucune image de cette planète n'existe.";
+      if(b.exo)note=b.rv?"Orbite et masse minimale mesurées d'après les oscillations de l'étoile. La taille est estimée et l'aspect de la surface imaginé : aucune image de cette planète n'existe.":"Orbite, taille et masse mesurées. L'aspect de la surface est imaginé : aucune image de cette planète n'existe.";
       else if(b.mo&&b!==MOON)note="Période et taille d'orbite réelles ; la position le long de l'orbite est indicative."}
-    el.innerHTML=(b.d?'<p>'+b.d+'</p>':'')+'<dl>'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>'+(note?'<p class="note">'+note+'</p>':'');
+    el.innerHTML=(b.d?'<p>'+b.d+'</p>':'')+'<dl>'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>'+(note?'<p class="note">'+note+'</p>':'')+(b.alt?'<button class="go" id="altBtn">'+b.alt.lbl+'</button>':'');
+    if(b.alt)$('altBtn').onclick=()=>{const a=b.alt,cur={img:b.img,asp:b.asp,szly:b.szly,cred:b.cred,d:b.d,lbl:a.lbl.includes('Webb')?"Revenir à l'image Hubble":a.lbl};   // échange Hubble / Webb
+      Object.assign(b,{img:a.img,asp:a.asp,szly:a.szly,cred:a.cred,d:a.d});b.R=b.szly*LY*500;b.Rm=b.R/1000;b.tex=null;b.loading=0;b.alt=cur;S.distT=arrive(b);renderSheet(true)};
     live.S=$('lvS');live.L=$('lvL');live.V=$('lvV');live.E=$('lvE');live.R=$('lvR');el.scrollTop=0}
   const p=b.pos;
   if(live.S||live.V){const r=Math.hypot(p[0],p[1],p[2])*1000;if(live.S)live.S.textContent=fDist(r);if(live.L)live.L.textContent=fLight(r);
@@ -1062,6 +1156,16 @@ const TOURS=[
  ['andromede',"Andromède, la grande galaxie voisine, à 2,5 millions d'années-lumière. Sa lumière est partie à l'époque des premiers outils de pierre taillée."],
  ['m87gal',"M87, à 53 millions d'années-lumière. Le trait bleu est un jet de matière de 5 000 années-lumière, lancé par son trou noir central."],
  ['q3c273',"Le quasar 3C 273. Sa lumière a voyagé 2,4 milliards d'années : à son départ, la vie sur Terre se résumait à des microbes."]]},
+{n:'Les étoiles voisines',s:"Alpha du Centaure et ses trois soleils, Sirius et sa naine blanche, TRAPPIST-1",st:[
+ ['soleil',"Notre Soleil est une étoile solitaire. Ce n'est pas le cas de toutes : près de la moitié des étoiles comme lui ont au moins une compagne."],
+ ['alfcena',"Alpha du Centaure, à 4,3 années-lumière : deux soleils, A et B, qui tournent l'un autour de l'autre en 80 ans. Leur écart varie de 11 à 35 UA, entre la distance de Saturne et celle de Pluton. Les ellipses montrent leurs orbites réelles.",null,30],
+ ['proxima',"Le troisième soleil du système : Proxima, une petite naine rouge, à 13 000 UA du couple, soit plus de 400 fois la distance du Soleil à Neptune. Elle en ferait le tour en environ 550 000 ans."],
+ ['prxb',"Proxima b, un peu plus massive que la Terre, tourne dans la zone où l'eau pourrait rester liquide. C'est l'exoplanète la plus proche du Soleil."],
+ ['sirius',"Sirius, l'étoile la plus brillante de notre ciel, à 8,6 années-lumière. Elle aussi a une compagne, découverte en 1862.",null,25],
+ ['siriusb',"Sirius B, une naine blanche : le cœur d'une étoile morte, aussi massif que le Soleil mais à peine plus grand que la Terre."],
+ ['barnard',"L'étoile de Barnard, à 6 années-lumière, est la plus rapide du ciel : elle se déplace d'un diamètre de pleine Lune en 180 ans."],
+ ['trappist1',"TRAPPIST-1, à 40 années-lumière : sept planètes rocheuses autour d'une étoile à peine plus grande que Jupiter. Tout le système tiendrait dans l'orbite de Mercure.",null,.07],
+ ['tr1e',"TRAPPIST-1 e, de la taille de la Terre, est l'une des meilleures candidates à l'eau liquide. Le télescope James Webb cherche si elle a une atmosphère."]]},
 {n:'Les étoiles par taille croissante',s:"De la Terre à Bételgeuse, avec un cercle de comparaison à chaque étape",st:[
  ['terre',"Point de repère : la Terre, 12 742 km de diamètre. Tout ce qui suit est plus grand."],
  ['jupiter',"Jupiter, la plus grosse planète : 11 fois le diamètre de la Terre. Le cercle montre la Terre à la même échelle.",['Terre',6371]],
@@ -1074,12 +1178,13 @@ const TOURS=[
  ['deneb',"Deneb : 203 fois le Soleil. À sa place, elle engloberait Mercure, dont le cercle montre l'orbite.",['Orbite de Mercure',57909000]],
  ['antares',"Antarès : 680 fois le Soleil. À sa place, elle engloberait Mercure, Vénus, la Terre et Mars. Le cercle montre l'orbite de la Terre.",['Orbite de la Terre',149597870]],
  ['betelgeuse',"Bételgeuse : environ 760 fois le Soleil, soit un milliard de km de diamètre. La lumière met près d'une heure à la traverser. Le cercle montre l'orbite de Mars.",['Orbite de Mars',227940000]]]},
-{n:'Vie et mort des étoiles',s:"De la nébuleuse au trou noir, en 8 étapes",st:[
+{n:'Vie et mort des étoiles',s:"De la nébuleuse au trou noir, en 9 étapes",st:[
  ['orion',"Les étoiles naissent dans des nuages de gaz et de poussière comme celui-ci. La nébuleuse d'Orion en fabrique des centaines en ce moment."],
  ['piliers',"Dans les Piliers de la Création, le gaz s'effondre sous son propre poids. Au sommet des colonnes, de nouvelles étoiles s'allument."],
  ['soleil',"Une étoile adulte : le Soleil. Il a 4,6 milliards d'années et brûlera son hydrogène pendant encore 5 milliards d'années environ."],
  ['betelgeuse',"Bételgeuse, une étoile massive en fin de vie. Elle a tellement gonflé qu'elle engloberait l'orbite de Mars."],
  ['anneau',"La fin d'une étoile comme le Soleil : elle souffle ses couches externes et laisse au centre une naine blanche qui refroidit."],
+ ['siriusb',"Une naine blanche, comme Sirius B : la masse d'un soleil dans une sphère à peine plus grande que la Terre. Elle va refroidir pendant des milliards d'années."],
  ['crabe',"La fin d'une étoile massive : une supernova. Celle-ci a été vue en plein jour en 1054. Ses débris s'étendent encore à 1 500 km/s."],
  ['crabp',"Ce qu'il reste au centre : une étoile à neutrons. Plus de masse que le Soleil dans une sphère de 20 km, qui tourne 30 fois par seconde."],
  ['cygx1',"Pour les étoiles les plus massives, rien n'arrête l'effondrement : il reste un trou noir. Cygnus X-1 pèse 21 fois le Soleil."]]}
@@ -1322,9 +1427,11 @@ function frame(now){
         b.mat.uniforms.uRo.value.set(-(b.pos[0]-camPos[0])/b.Rm,-(b.pos[1]-camPos[1])/b.Rm,-(b.pos[2]-camPos[2])/b.Rm)}
     }else if(b.flat){
       if(b.img){let a=(sat(b.px/40)*.75+.25)*sat(b.dist/(b.Rm*.03)-.3);if(b===PIL)a=sat((b.px-30)/80);if(b===AIG)a*=1-sat((PIL.px-40)/70);
+        if(b===AND){const c=Math.min(1,(b.rel.x*AND3.L.x+b.rel.y*AND3.L.y+b.rel.z*AND3.L.z)/b.dist);AND.wP=1-sat((Math.acos(c)/D2R-6)/14);a*=AND.wP}   // photo vue depuis la Terre, modèle 3D ailleurs
         if(!b.tex&&!b.loading&&(b.px>3||b===f)){b.loading=1;texLoader.load('img-'+b.img+'.jpg',t=>{t.anisotropy=maxA;b.tex=t;b.mat.uniforms.tImg.value=t})}
         const vis=!!b.tex&&a>.004&&b.px>.4;b.mesh.visible=vis;
-        if(vis){const k=b.dist>FARC?FARC/b.dist:1;b.mesh.position.copy(b.rel).multiplyScalar(k);b.mesh.quaternion.copy(camera.quaternion);b.mesh.scale.set(b.Rm*k,b.Rm*k/b.asp,1);b.mat.uniforms.uA.value=a}
+        if(vis){const k=b.dist>FARC?FARC/b.dist:1;b.mesh.position.copy(b.rel).multiplyScalar(k);b.mesh.quaternion.copy(camera.quaternion);b.mesh.scale.set(b.Rm*k,b.Rm*k/b.asp,1);b.mat.uniforms.uA.value=a;
+          if(b===AND){vS.copy(AND3.u).applyQuaternion(qInv.copy(camera.quaternion).invert());qT.setFromAxisAngle(ZAX,Math.atan2(vS.y,vS.x)-AND_IMG);b.mesh.quaternion.multiply(qT)}}   // photo tournée pour suivre le grand axe du modèle
         if(b.cat==='neb')ma=.5*(1-sat((b.px-1)/3))*sky}
     }else{
       const vis=b.px>.35;b.mesh.visible=vis;
@@ -1353,6 +1460,8 @@ function frame(now){
     const kc=b.dist>FARC?FARC/b.dist:1;
     const ji=b.jet.I*sat((b.dist/(L*b.jet.w)-.2)/.8);
     b.jets.forEach(m=>{m.visible=vis&&ji>.01;if(!m.visible)return;m.material.uniforms.uI.value=ji;m.position.copy(b.rel).multiplyScalar(kc);vS.copy(ax).multiplyScalar(m.userData.sg);m.quaternion.setFromUnitVectors(YAX,vS);m.scale.set(L*b.jet.w*kc,L*kc,L*b.jet.w*kc)})});
+  {const b=AND,m=1-(b.wP===undefined?1:b.wP),vis=m>.01&&b.px>2&&b.dist>b.Rm*.02;AND3.g.visible=vis;   // Andromède en 3D
+    if(vis){const k=b.dist>FARC?FARC/b.dist:1;AND3.g.position.copy(b.rel).multiplyScalar(k);AND3.g.scale.setScalar(k);AND3.U.uFade.value=m;AND3.U.uDim.value=sat(Math.pow(b.px/380,2))}}
   // --- Voie lactée en volume
   galaxy.visible=gf>.003;
   if(galaxy.visible){const k=MW.dist>FARC?FARC/MW.dist:1;galaxy.position.copy(MW.rel).multiplyScalar(k);galaxy.scale.setScalar(k);galU.uK.value=k;galU.uFade.value=gf;galU.uDim.value=sat(Math.pow(MW.px/380,2))}
@@ -1367,6 +1476,8 @@ function frame(now){
     if(b===f&&S.tr>=1)o*=sat((D/b.Rm-60)/400);
     b.ol.visible=o>.01;if(!b.ol.visible)return;b.ol.material.opacity=o;
     b.ol.position.copy(b.par.rel);buildOrbit(b,d)});
+  Object.values(BIN).forEach(o=>{const f0=o.Ab.fp,x=f0[0]-camPos[0],y=f0[1]-camPos[1],z=f0[2]-camPos[2],ds=Math.hypot(x,y,z),op=S.orbits&&gf<.01?.45*sat((o.A/ds*pxK-15)/40)*sat((ds/o.A-.15)/.6):0;
+    o.lines.forEach(l=>{l.visible=op>.01;if(l.visible){l.position.set(x,y,z);l.material.opacity=op}})});
   // --- noms
   B.forEach(b=>{const e=b.lb;let show=b.onScreen&&!(b===f&&b.px*(b.kind==='bh'?8:1)>18&&S.tr>=1);
     if(show&&b.mo)show=b.sys===f.sys&&b.sepPx>34&&b.par.px>.8;
@@ -1376,6 +1487,7 @@ function frame(now){
     if(show&&b.kind==='sun'&&b!==f&&(b===SUN?gf>.5&&MW.px<60:b.ma<.06))show=false;
     if(show&&(b.cat==='sol'||b.cat==='craft')&&!b.mo&&b!==SUN&&gf>.01)show=false;
     if(show&&b!==f&&!f.flat&&b.dist>f.dist&&Math.hypot(b.sx-f.sx,b.sy-f.sy)<f.px)show=false;
+    if(show&&b!==f&&f.flat&&b.flat&&S.tr>=1&&Math.hypot(b.sx-f.sx,b.sy-f.sy)<Math.min(f.px,S.H*.6))show=false;   // pas de nom d'une autre image au milieu de celle qu'on regarde
     if(show&&b!==f&&f.onScreen&&Math.hypot(b.sx-f.sx,b.sy-f.sy)<24)show=false;
     b.shown=show||b.px>3;show=show&&S.labels;
     if(show){e.hidden=false;const o=b.flat?10:Math.min(b.px,400)*.72+4;e.style.transform='translate('+(b.sx+o).toFixed(1)+'px,'+(b.sy-10-o).toFixed(1)+'px)'}else if(!e.hidden)e.hidden=true});
